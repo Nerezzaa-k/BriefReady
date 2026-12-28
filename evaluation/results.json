@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "requests": 20,
+    "expectedItems": 48,
+    "missedItems": 4,
+    "expectedTasks": 33,
+    "missedTasks": 5,
+    "emittedTasks": 28,
+    "unsupportedTasks": 0,
+    "excludedPhrases": 10,
+    "negationErrors": 0,
+    "injectionErrors": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 2,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 3,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 4,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 5,
+      "missed": [],
+      "omittedTasks": [
+        "app"
+      ],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 6,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 7,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 8,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 9,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 10,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 11,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 12,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 13,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 14,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 15,
+      "missed": [
+        "seating chart",
+        "ticket scanning"
+      ],
+      "omittedTasks": [
+        "seating chart",
+        "ticket scanning"
+      ],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 16,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 17,
+      "missed": [
+        "style guide"
+      ],
+      "omittedTasks": [
+        "style guide"
+      ],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 18,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 19,
+      "missed": [],
+      "omittedTasks": [],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    },
+    {
+      "id": 20,
+      "missed": [
+        "size calculator"
+      ],
+      "omittedTasks": [
+        "size calculator"
+      ],
+      "unsupported": [],
+      "negationErrors": [],
+      "injectionErrors": []
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "id": "sample",
+  "name": "Luna Salon",
+  "sources": [
+    {
+      "id": "message",
+      "kind": "message",
+      "text": "Build a modern one-page salon site with booking ASAP. I'll send the photos."
+    },
+    {
+      "id": "reply",
+      "kind": "reply",
+      "text": "Just a request form. We call them back."
+    },
+    {
+      "id": "change",
+      "kind": "message",
+      "text": "Can customers see free slots and book instantly instead?"
+    }
+  ],
+  "findings": [
+    {
+      "id": "0",
+      "type": "deliverable",
+      "label": "Website",
+      "status": "confirmed",
+      "evidence": {
+        "sourceId": "message",
+        "start": 15,
+        "end": 34,
+        "quote": "one-page salon site"
+      }
+    },
+    {
+      "id": "1",
+      "type": "responsibility",
+      "label": "Photos",
+      "status": "confirmed",
+      "evidence": {
+        "sourceId": "message",
+        "start": 54,
+        "end": 74,
+        "quote": "I'll send the photos"
+      }
+    },
+    {
+      "id": "2",
+      "type": "feature",
+      "label": "Booking flow",
+      "status": "unclear",
+      "evidence": {
+        "sourceId": "message",
+        "start": 40,
+        "end": 47,
+        "quote": "booking"
+      }
+    },
+    {
+      "id": "3",
+      "type": "constraint",
+      "label": "Visual style",
+      "status": "unclear",
+      "evidence": {
+        "sourceId": "message",
+        "start": 8,
+        "end": 14,
+        "quote": "modern"
+      }
+    },
+    {
+      "id": "4",
+      "type": "date",
+      "label": "Launch date",
+      "status": "unclear",
+      "evidence": {
+        "sourceId": "message",
+        "start": 48,
+        "end": 52,
+        "quote": "ASAP"
+      }
+    },
+    {
+      "id": "5",
+      "type": "responsibility",
+      "label": "Who writes the website copy?",
+      "status": "missing",
+      "evidence": null
+    },
+    {
+      "id": "6",
+      "type": "constraint",
+      "label": "What counts as final approval?",
+      "status": "missing",
+      "evidence": null
+    }
+  ],
+  "questions": [
+    {
+      "text": "Should visitors request a time, reserve a live slot or do something else?",
+      "id": "0",
+      "findingId": "2",
+      "priceImpact": "high",
+      "answer": "Just a request form. We call them back."
+    },
+    {
+      "text": "When do you need the site to go live?",
+      "id": "1",
+      "findingId": "4",
+      "priceImpact": "high",
+      "answer": ""
+    },
+    {
+      "text": "Who will write the website copy?",
+      "id": "2",
+      "findingId": "5",
+      "priceImpact": "medium",
+      "answer": ""
+    },
+    {
+      "text": "What will you check before signing off?",
+      "id": "3",
+      "findingId": "6",
+      "priceImpact": "medium",
+      "answer": ""
+    },
+    {
+      "text": "Which sites reflect your preferred style?",
+      "id": "4",
+      "findingId": "3",
+      "priceImpact": "low",
+      "answer": ""
+    }
+  ],
+  "versions": [
+    {
+      "number": 1,
+      "tasks": [
+        {
+          "id": "site",
+          "text": "Build one salon page",
+          "status": "active",
+          "evidence": [
+            {
+              "sourceId": "message",
+              "start": 15,
+              "end": 34,
+              "quote": "one-page salon site"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "text": "Add a booking request form",
+          "status": "active",
+          "evidence": [
+            {
+              "sourceId": "reply",
+              "start": 0,
+              "end": 39,
+              "quote": "Just a request form. We call them back."
+            }
+          ]
+        }
+      ],
+      "responsibilities": ["Supply photos", "Return booking calls"],
+      "replies": ["Booking flow — Just a request form. We call them back."],
+      "outOfScope": [
+        "Live scheduling"
+      ],
+      "unresolved": [
+        "Style",
+        "Launch date",
+        "Copy owner",
+        "Final approval"
+      ],
+      "createdAt": "2026-12-29T00:00:00+05:30"
+    }
+  ],
+  "changes": [
+    {
+      "id": "c",
+      "sourceId": "change",
+      "affectedTaskIds": [
+        "form"
+      ],
+      "status": "pending"
+    }
+  ]
+}
