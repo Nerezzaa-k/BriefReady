@@ -1,10 +1,10 @@
-"""Explicit SQLite backups and time-limited question sessions."""
+"""SQLite locally, PostgreSQL on Render. No automatic brief uploads."""
 import hashlib
 import json
 import os
 import sqlite3
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -19,20 +19,35 @@ Id=Annotated[str,Field(min_length=1,max_length=160)]
 def digest(token):
     return hashlib.sha256(token.encode()).hexdigest()
 
-def database():
-    db=sqlite3.connect(os.getenv('BRIEFREADY_DB',Path(__file__).with_name('workspace.sqlite3')),timeout=5)
-    db.row_factory=sqlite3.Row
-    db.executescript("""
+TABLES="""
         CREATE TABLE IF NOT EXISTS snapshots(
           owner TEXT, project TEXT, title TEXT, saved INTEGER, data TEXT,
           PRIMARY KEY(owner,project));
         CREATE TABLE IF NOT EXISTS sessions(
           owner TEXT, project TEXT, token TEXT UNIQUE, expires INTEGER,
           title TEXT, questions TEXT, answers TEXT, PRIMARY KEY(owner,project));
-    """)
-    db.execute('DELETE FROM sessions WHERE expires<=?',(int(time.time()),))
-    db.commit()
-    return db
+    """
+
+@contextmanager
+def database():
+    url=os.getenv('BRIEFREADY_DATABASE_URL')
+    if url:
+        import psycopg
+        from psycopg.rows import dict_row
+        conn=psycopg.connect(url,row_factory=dict_row,connect_timeout=7)
+    else:
+        if os.getenv('RENDER')=='true':
+            raise HTTPException(503,'Persistent storage unavailable')
+        conn=sqlite3.connect(os.getenv('BRIEFREADY_DB',Path(__file__).with_name('workspace.sqlite3')),timeout=5)
+        conn.row_factory=sqlite3.Row
+    with closing(conn) as db,db:
+        def execute(sql,args=()):
+            return db.execute(sql.replace('?', '%s') if url else sql,args)
+        for statement in TABLES.split(';'):
+            if statement.strip():
+                execute(statement)
+        execute('DELETE FROM sessions WHERE expires<=?',(int(time.time()),))
+        yield execute
 
 class Owner(Model):
     owner:Secret
@@ -46,23 +61,23 @@ class Backup(Owner):
 def backup(req:Backup):
     owner=digest(req.owner)
     key=(owner,req.project)
-    with closing(database()) as db,db:
+    with database() as execute:
         if req.action=='save':
             if not req.data or req.data.id!=req.project:
                 raise HTTPException(422,'Project mismatch')
             data=req.data.model_dump_json(exclude_unset=True)
             if len(data.encode())>2_000_000:
                 raise HTTPException(413,'Project too large')
-            db.execute('INSERT OR REPLACE INTO snapshots VALUES(?,?,?,?,?)',
+            execute('INSERT INTO snapshots VALUES(?,?,?,?,?) ON CONFLICT(owner,project) DO UPDATE SET title=excluded.title,saved=excluded.saved,data=excluded.data',
                        (*key,req.data.name,int(time.time()),data))
         elif req.action=='restore':
-            row=db.execute('SELECT data FROM snapshots WHERE owner=? AND project=?',key).fetchone()
+            row=execute('SELECT data FROM snapshots WHERE owner=? AND project=?',key).fetchone()
             if not row:
                 raise HTTPException(404,'Backup unavailable')
             return json.loads(row['data'])
         elif req.action=='delete':
-            db.execute('DELETE FROM snapshots WHERE owner=? AND project=?',key)
-        return [dict(row) for row in db.execute('SELECT project,title,saved FROM snapshots WHERE owner=? ORDER BY saved DESC',(owner,))]
+            execute('DELETE FROM snapshots WHERE owner=? AND project=?',key)
+        return [dict(row) for row in execute('SELECT project,title,saved FROM snapshots WHERE owner=? ORDER BY saved DESC',(owner,))]
 
 class Prompt(Model):
     id:Id
@@ -77,21 +92,20 @@ class Portal(Owner):
 @router.post('/portal')
 def portal(req:Portal):
     key=(digest(req.owner),req.project)
-    with closing(database()) as db,db:
+    with database() as execute:
         if req.action=='create':
             if (not req.token or req.token==req.owner or not req.questions or not req.title.strip()
                 or len({q.id for q in req.questions})!=len(req.questions) or any(not q.text.strip() for q in req.questions)):
                 raise HTTPException(422,'Invalid session')
-            db.execute('DELETE FROM sessions WHERE owner=? AND project=?',key)
-            try:
-                db.execute('INSERT INTO sessions VALUES(?,?,?,?,?,?,?)',(*key,digest(req.token),
+            execute('DELETE FROM sessions WHERE owner=? AND project=?',key)
+            inserted=execute('INSERT INTO sessions VALUES(?,?,?,?,?,?,?) ON CONFLICT DO NOTHING',(*key,digest(req.token),
                     int(time.time())+7*86400,req.title,json.dumps([q.model_dump() for q in req.questions]),'{}'))
-            except sqlite3.IntegrityError:
+            if not inserted.rowcount:
                 raise HTTPException(409,'Link unavailable') from None
         if req.action=='revoke':
-            db.execute('DELETE FROM sessions WHERE owner=? AND project=?',key)
+            execute('DELETE FROM sessions WHERE owner=? AND project=?',key)
             return None
-        row=db.execute('SELECT * FROM sessions WHERE owner=? AND project=?',key).fetchone()
+        row=execute('SELECT * FROM sessions WHERE owner=? AND project=?',key).fetchone()
         if not row:
             return None
         return dict(questions=json.loads(row['questions']),answers=json.loads(row['answers']),
@@ -104,9 +118,9 @@ class Client(Model):
 @router.post('/client')
 def client(req:Client):
     token=digest(req.token)
-    with closing(database()) as db,db:
-        db.execute('BEGIN IMMEDIATE')
-        row=db.execute('SELECT * FROM sessions WHERE token=? AND expires>?',(token,int(time.time()))).fetchone()
+    with database() as execute:
+        lock=' FOR UPDATE' if os.getenv('BRIEFREADY_DATABASE_URL') else ''
+        row=execute('SELECT * FROM sessions WHERE token=? AND expires>?'+lock,(token,int(time.time()))).fetchone()
         if not row:
             raise HTTPException(404,'Link unavailable')
         questions=json.loads(row['questions'])
@@ -118,5 +132,5 @@ def client(req:Client):
             if answers.keys() & req.answers.keys():
                 raise HTTPException(409,'Already answered')
             answers.update({k:v.strip() for k,v in req.answers.items()})
-            db.execute('UPDATE sessions SET answers=? WHERE token=?',(json.dumps(answers),token))
+            execute('UPDATE sessions SET answers=? WHERE token=?',(json.dumps(answers),token))
         return dict(title=row['title'],questions=questions,answered=list(answers),expires=row['expires'])

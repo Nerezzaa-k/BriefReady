@@ -1,0 +1,50 @@
+.work .delivery{margin-top:18px;padding:20px 24px!important}
+.deliveryHead,.deliveryTools,.deliveryMeter,.deliveryName small,.deliveryDetail fieldset label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.deliveryHead{justify-content:space-between}
+.deliveryHead h2{margin:0}
+.deliveryTools button{font-size:12px;color:var(--dim)}
+.delivery select{appearance:auto;min-width:0;padding:7px 10px;color:var(--text);border:1px solid var(--edge);border-radius:8px;background:var(--panel);font:500 13px 'Inter Variable',sans-serif}
+.deliveryMeta,.deliveryMeter span,.deliveryDetail small{font-size:12px;color:var(--dim)}
+.deliveryMeta{margin:6px 0 13px}
+.deliveryMeter{gap:16px;margin-bottom:12px}
+.deliveryMeter strong{font-size:24px;letter-spacing:-.04em;color:var(--text);font-weight:570}
+.deliveryMeter progress{appearance:none;border:0;flex:1;min-width:55px;width:100%;height:7px;overflow:hidden;border-radius:7px;background:var(--rule);accent-color:var(--mint)}
+.deliveryMeter progress::-webkit-progress-bar{background:var(--rule)}
+.deliveryMeter progress::-webkit-progress-value{background:var(--mint);border-radius:7px}
+.deliveryLine{border-top:1px solid var(--rule);padding:8px 0}
+.deliveryLine:last-child{padding-bottom:0}
+.deliveryMain{display:grid;grid-template-columns:20px minmax(0,1fr) minmax(110px,19%) 132px;gap:12px;align-items:center}
+.delivery .deliveryTick{border:1px solid var(--quiet);border-radius:6px;width:20px;height:20px;min-height:0;padding:0}
+.deliveryTick[aria-pressed=true]{background:var(--mint);color:var(--panel);border-color:var(--mint)}
+.delivery .deliveryName{justify-content:space-between;text-align:left;min-width:0;padding:7px;font-size:14px;color:var(--text)}
+.deliveryName b{font:500 11px monospace;color:var(--quiet);margin-right:7px}
+.deliveryName>svg{color:var(--dim)}
+.deliveryName[aria-expanded=true]>svg{transform:rotate(180deg)}
+.deliveryName small{margin-top:5px;color:var(--gold);font-weight:440;font-size:12px;display:flex;flex-wrap:nowrap}
+.deliveryName small svg{width:13px;height:13px}
+.delivery .deliveryOwner{justify-content:flex-start;min-width:0;color:var(--dim);font-weight:440;padding:6px}
+.deliveryOwner span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.delivery .deliveryState{color:var(--dim);background:var(--bg)}
+.deliveryState[data-phase=Completed]{color:var(--mint);background:color-mix(in srgb,var(--mint) 9%,var(--panel))}
+.deliveryState[data-phase="In progress"]{color:var(--gold);background:color-mix(in srgb,#efa856 13%,var(--panel))}
+.deliveryState option{background:var(--panel);color:var(--text)}
+.deliveryDetail{background:var(--bg);border:1px solid var(--rule);padding:16px 18px;border-radius:10px;margin:7px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 24px}
+.deliverySource{grid-column:1/-1;font-size:13px;border-left:3px solid #e1a062;padding-left:10px;color:var(--dim)}
+.deliverySource strong{color:var(--text);font-weight:550;margin-right:6px}
+.deliveryDetail label,.deliveryDetail legend{font:550 12px/1.5 'Inter Variable',sans-serif;color:var(--dim);text-transform:none;letter-spacing:normal;display:block;margin:0}
+.deliveryDetail input:not([type=checkbox]),.deliveryDetail textarea{font:400 14px/1.5 'Inter Variable',sans-serif;color:var(--text);padding:9px 11px;border:1px solid var(--edge);width:100%;margin:6px 0;background:var(--panel);border-radius:7px;min-height:0}
+.deliveryDetail textarea{min-height:107px}
+.deliveryDetail fieldset{min-width:0;margin-top:7px}
+.deliveryDetail fieldset label{display:flex;flex-wrap:nowrap;font-size:13px;font-weight:420;margin:6px 0;color:var(--body)}
+.deliveryDetail input[type=checkbox]{accent-color:var(--mint);width:16px;height:16px;flex:none}
+@media(max-width:790px){
+.work .delivery{padding:15px!important}
+.deliveryMain{grid-template-columns:20px minmax(0,1fr) 116px;gap:4px 8px}
+.deliveryName{grid-column:2/-1}
+.deliveryOwner{grid-column:2}
+.deliveryDetail{grid-template-columns:minmax(0,1fr);padding:12px}
+.deliveryMeter{gap:7px}
+.deliveryMeter span{width:100%}
+.delivery .deliveryState{font-size:12px;padding:7px 4px}
+.deliveryDetail input:not([type=checkbox]),.deliveryDetail textarea{font-size:16px}
+}

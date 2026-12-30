@@ -1,0 +1,29 @@
+.responseDash{grid-column:1/-1;min-width:0}
+.responseTitle,.responseInfo,.responseItem,.responseActions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.responseTitle h2{margin:0}
+.responseTitle>span,.responseInfo{font-size:12px;color:var(--dim)}
+.responseTrack{display:flex;gap:0;border-radius:6px;background:var(--rule);height:6px;margin:14px 0;overflow:hidden}
+.responseTrack span{background:var(--mint)}
+.responseTrack span:nth-child(2){background:#7092c2}
+.responseTrack span:nth-child(3){background:#de9651}
+.responseStats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.responseStats button{display:block;padding:9px 12px;text-align:left;font-size:12px;color:var(--dim);border:1px solid var(--rule);background:var(--panel);border-radius:9px;line-height:1.45}
+.responseStats button>span{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;color:var(--text);font-size:22px;font-weight:570;margin-bottom:2px}
+.responseStats svg{color:var(--quiet)}
+.responseStats button:nth-child(4) svg{color:#7092c2}
+.responseStats button:nth-child(5) svg{color:var(--mint)}
+.responseStats button:nth-child(6) svg,.work .responseFlag{color:var(--gold)}
+.responseStats button[aria-pressed=true]{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 7%,var(--panel))}
+.responseInfo{margin-top:11px}
+.responseInfo summary{cursor:pointer}
+.responseInfo details[open]{width:100%}
+.responseList{margin-top:12px;border-top:1px solid var(--edge);padding-top:9px}
+.responseItem{margin-top:9px;border-top:1px solid var(--rule);padding:12px 0 2px}
+.responseItem div{min-width:0;flex:1 1 210px}
+.responseItem strong{display:block;font-size:14px;font-weight:550;overflow-wrap:anywhere}
+.responseItem small{color:var(--accent);font-size:12px}
+.responseItem p{margin:4px 0;font-size:13px;white-space:pre-wrap}
+.responseActions{justify-content:start;margin-top:10px}
+.responseActions button{color:var(--dim);font-size:12px;border:1px solid var(--edge)}
+@media(max-width:1200px){.responseStats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:545px){.responseStats{grid-template-columns:repeat(2,minmax(0,1fr))}.responseStats button{padding:6px 9px}.responseStats button>span{font-size:18px}.responseInfo{gap:6px}}

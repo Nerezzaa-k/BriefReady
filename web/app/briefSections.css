@@ -1,0 +1,22 @@
+.briefIntro{display:flex;align-items:center;gap:10px;margin:26px 2px 15px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+.briefIntro h2{margin:0;font-size:17px;overflow-wrap:anywhere}
+.briefIntro span{margin-left:auto}
+.briefColumns{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;align-items:start}
+.briefColumns>div{display:grid;min-width:0;gap:20px}
+.briefColumns .briefSheet{min-width:0;padding:20px 22px!important}
+.briefSheet>h2{font:normal 23px/1.3 Georgia,serif;letter-spacing:-.035em;gap:11px;margin:0 0 12px}
+.briefSheet>h2>span{font:600 11px/27px 'Inter Variable',sans-serif;letter-spacing:0;text-align:center;border-radius:7px;width:29px;flex:none;background:color-mix(in srgb,var(--mint) 11%,var(--panel));color:var(--mint)}
+.briefSheet.briefChecks{border-top:3px solid #dd9753}
+.briefChecks>h2>span{background:color-mix(in srgb,#eca55c 18%,var(--panel));color:var(--gold)}
+.briefChecks>p{font-size:13px;margin:0 0 16px}
+.work .briefSheet .briefField{border-top:1px solid var(--rule);padding:12px 0}
+.work .briefSheet .briefField:last-child{padding-bottom:0}
+.work .briefField .toolbar h3{font-size:13px;font-weight:600}
+.work .briefField .toolbar button{flex:none;padding:4px 7px;font-size:12px;gap:4px;color:var(--accent);background:transparent;box-shadow:none;border-color:transparent}
+.work .briefField .toolbar button:hover{background:var(--raised)}
+.briefField .task{margin:3px 0 0;padding:0;white-space:pre-wrap}
+.briefField .task span,.briefField .task strong{flex:1;min-width:0}
+.briefField .task p,.briefField .briefUnknown{font-size:12px;margin:2px 0;color:var(--dim)}
+.briefField .briefUnknown{font-style:italic}
+@media(max-width:1000px){.briefColumns{grid-template-columns:minmax(0,1fr)}.briefIntro span{margin-left:0;width:100%}}
+@media(max-width:520px){.briefColumns .briefSheet{padding:16px!important}.briefSheet>h2{font-size:21px}.briefField .toolbar h3{min-width:0;flex:1}}

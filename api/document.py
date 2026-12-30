@@ -98,20 +98,33 @@ def render(data,quote=None):
     line(data.name,'TitleFace',29,after=8,keep=True)
     counts=[(b.tasks,'deliverable'),(b.outOfScope,'exclusion'),(b.unresolved,'open item')]
     line('     /     '.join(str(len(rows))+' '+label+('' if len(rows)==1 else 's') for rows,label in counts),'Bold',10,grey,after=11)
-    groups=[('Deliverables',[t.text for t in b.tasks]),('Confirmed details',b.details),
+    deliverables=[t for t in b.tasks if not t.functional]
+    features=[t for t in b.tasks if t.functional]
+    fields=[('Project overview',b.overview),
+            ('Business objectives',b.objectives),
+            ('Target audience',b.audience),
+            ('Non-functional requirements',b.quality),
+            ('Technology and hosting',b.technology),
+            ('Timeline and deadlines',b.deadline),
+            ('Budget',b.budget),
+            ('Payment milestones',b.payments),
+            ('Acceptance criteria',b.criteria),
+            ('Definition of done',b.signoff)]
+    groups=[*fields[:3],('Deliverables',[t.text for t in deliverables]),
+            ('Functional requirements',[t.text for t in features]),*fields[3:],('Confirmed details',b.details),
             ('Client responsibilities',b.responsibilities),('Out of scope',b.outOfScope),
             ('To be confirmed',b.unresolved),('Changes needing review',b.reviewNotes),
             ('Approved replies',b.replies)]
     number=0
     for title,items in groups:
-        if not items and title not in ('Deliverables','To be confirmed'): continue
+        if not items and title in ('Changes needing review','Approved replies','Confirmed details'): continue
         number+=1
         parts.append(Spacer(1,10))
         line(f'{number:02}    {title}','Bold',14,orange if title in ('To be confirmed','Changes needing review') else green,keep=True)
         if not items:
-            line('No open items' if title=='To be confirmed' else 'To be confirmed','Body',11,grey)
+            line('No open findings' if title=='To be confirmed' else 'To be confirmed','Body',11,grey)
         for i,value in enumerate(items):
-            task=b.tasks[i] if title=='Deliverables' else None
+            task=deliverables[i] if title=='Deliverables' else features[i] if title=='Functional requirements' else None
             if task and task.status=='needs_review': value='[Needs review] '+value
             line(value,indent=22,bullet=str(i+1)+'.' if task else '•')
             if task and data.evidence:

@@ -43,7 +43,7 @@ function Comparison({p,send,finding:f}:Props&{finding:Finding}){
    active.current=true
    post('forks',{source,finding:f},controller.signal).then(result=>{
      if(!controller.signal.aborted)show(fork.parse(result))
-   }).catch(()=>{if(!controller.signal.aborted)warn('Unable to load this comparison. Check the local API and retry.')})
+   }).catch(()=>{if(!controller.signal.aborted)warn('Unable to load this comparison. Check the server and retry.')})
    return ()=>{active.current=false;controller.abort()}
  },[retry])
  if(!data)return <section>{error?<><p role="alert">{error}</p><button className="secondary" onClick={()=>{warn('');again(retry+1)}}>Retry</button></>:<p role="status">Loading the comparison…</p>}</section>

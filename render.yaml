@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: epidic-briefready
+    runtime: docker
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: BRIEFREADY_DATABASE_URL
+        fromDatabase:
+          name: epidic-briefready-db
+          property: connectionString
+
+databases:
+  - name: epidic-briefready-db
+    plan: free
+    region: singapore
+    ipAllowList: []

@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!server.py
+!api/
+api/**
+!api/*.py
+api/test_*.py
+!api/requirements.txt
+!docs/
+docs/**
+!docs/BriefReady-kit.zip

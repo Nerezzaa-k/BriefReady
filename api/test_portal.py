@@ -42,6 +42,17 @@ def test_backup():
     assert client.post('/backup',json=dict(**owner,action='restore')).json()==data
     assert client.post('/backup',json=dict(**owner,action='delete')).json()==[]
 
+def test_delivery_backup():
+    data=sample().model_dump(mode='json')
+    data['delivery']={'1':[dict(id='site',state='Completed',owner='Studio',requires=[],
+                  proof='Staging check passed',finished=None)]}
+    assert client.post('/backup',json=dict(**owner,action='save',data=data)).status_code==200
+    restored=client.post('/backup',json=dict(**owner,action='restore')).json()
+    assert restored['delivery']==data['delivery']
+    assert restored['versions']==data['versions']
+    data['delivery']['1'][0]['state']='Invalid'
+    assert client.post('/backup',json=dict(**owner,action='save',data=data)).status_code==422
+
 def test_pdf():
     b=sample().versions[0].model_dump(mode='json')
     b['details']=['Budget ₹15,000 <approval> & 50%']*80

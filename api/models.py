@@ -32,6 +32,7 @@ class Finding(Model):
         return self
 
 class Question(Model):
+    disposition: Literal['clarify','rejected'] | None = None
     approvedAt: datetime | None = None
     id: str
     findingId: str
@@ -41,6 +42,7 @@ class Question(Model):
     draft: str = ''
 
 class Task(Model):
+    functional: bool = False
     id: str
     text: str
     evidence: list[Evidence] = Field(min_length=1)
@@ -71,6 +73,16 @@ class ChangeRequest(Decision):
     prior: list[Decision] = Field(default_factory=list)
 
 class BriefVersion(Model):
+    overview: list[str] = Field(default_factory=list)
+    objectives: list[str] = Field(default_factory=list)
+    audience: list[str] = Field(default_factory=list)
+    quality: list[str] = Field(default_factory=list)
+    technology: list[str] = Field(default_factory=list)
+    deadline: list[str] = Field(default_factory=list)
+    budget: list[str] = Field(default_factory=list)
+    payments: list[str] = Field(default_factory=list)
+    criteria: list[str] = Field(default_factory=list)
+    signoff: list[str] = Field(default_factory=list)
     number: int = Field(gt=0)
     tasks: list[Task]
     outOfScope: list[str]
@@ -93,7 +105,16 @@ class Estimate(Model):
     hours:dict[str,str]
     extras:dict[str,ExtraHours]
 
+class DeliveryItem(Model):
+    id: str
+    state: Literal['Pending','In progress','Completed']
+    owner: str = Field(max_length=90)
+    requires: list[str]
+    proof: str = Field(max_length=1000)
+    finished: datetime | None = None
+
 class Project(Model):
+    delivery: dict[str,list[DeliveryItem]] = Field(default_factory=dict)
     analysis: Literal["semantic","rules"] | None = None
     reviewedAt: datetime | None = None
     id: str

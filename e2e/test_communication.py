@@ -1,0 +1,73 @@
+import os
+from playwright.sync_api import sync_playwright, expect
+
+def test_communication():
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel=os.getenv('BROWSER_CHANNEL','msedge'))
+        page=browser.new_page(viewport={'width':1440,'height':1000},
+                              permissions=['clipboard-read','clipboard-write'])
+        page.set_default_timeout(15000)
+        errors=[]
+        page.on('pageerror',lambda error: errors.append(str(error)))
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:8050')+'/#workspace')
+        def button(name):
+            return page.get_by_role('button',name=name,exact=True)
+        def click(name):
+            button(name).click()
+        def field(name):
+            return page.get_by_label(name,exact=True)
+        click('New project')
+        page.fill('#name','Willow Studio')
+        click('Create project')
+        page.fill('textarea','Build a one-page salon website with booking ASAP. Use WordPress. We will provide the photos and copy.')
+        click('Review request')
+        click('Client questions')
+        preview=field('Message preview')
+        expect(preview).to_be_visible()
+        assert preview.input_value().startswith('Subject: Project questions')
+        field('Message tone').select_option('Formal')
+        assert 'Please review' in preview.input_value()
+        click('Copy message')
+        expect(page.get_by_text('Message copied.')).to_be_visible()
+        assert page.evaluate('navigator.clipboard.readText()').replace('\r\n','\n')==preview.input_value()
+        click('Copy question 1')
+        expect(page.get_by_text('Question 1 copied.')).to_be_visible()
+        assert page.evaluate('navigator.clipboard.readText()')==field('Question 1').input_value()
+        click('WhatsApp')
+        field('Message tone').select_option('Friendly')
+        click('Multiple answers')
+        field('Combined client reply').fill('Just a request form. We call them back.\nBudget is ₹35,000.\nMaybe launch next week.\nThanks!')
+        click('Match answers')
+        assert field('Match answer 4').input_value()==''
+        expect(button('Review answer 4')).to_be_disabled()
+        click('Review answer 1')
+        expect(button('Approve answer 1')).to_be_visible()
+        page.evaluate('scrollTo(0,0)')
+        page.screenshot(path='communication.png')
+        click('Approve answer 1')
+        expect(page.get_by_text('Answer 1 approved. Draft brief updated.')).to_be_visible()
+        assert 'reserve a live slot' not in preview.input_value()
+        assert 'budget' in preview.input_value().lower()
+        click('Review answer 3')
+        expect(page.get_by_text('Needs clarification. This question stays open.')).to_be_visible()
+        expect(button('Approve answer 3')).to_have_count(0)
+        click('Review answer 2')
+        click('Approve answer 2')
+        click('Follow-up')
+        field('Message tone').select_option('Concise')
+        text=preview.input_value()
+        assert text.startswith('*Follow-up · Willow Studio*') and 'budget' not in text.lower() and 'ASAP' in text
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('.compose').scroll_into_view_if_needed()
+        page.screenshot(path='communication-mobile.png')
+        page.set_viewport_size({'width':1440,'height':1000})
+        click('Open brief')
+        expect(page.locator('.task strong').filter(has_text='booking request form')).to_be_visible()
+        expect(page.locator('.briefField').filter(has_text='Budget')).to_contain_text('35,000')
+        expect(page.locator('.briefSheet').filter(has_text='Approved replies')).not_to_contain_text('Maybe launch')
+        page.reload()
+        click('Questions')
+        expect(page.locator('.answer')).to_have_count(2)
+        assert not errors,errors
+        browser.close()

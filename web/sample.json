@@ -149,7 +149,7 @@
           ]
         },
         {
-          "id": "form",
+          "id": "form", "functional": true,
           "text": "Add a booking request form",
           "status": "active",
           "evidence": [

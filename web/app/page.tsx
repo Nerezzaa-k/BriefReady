@@ -7,13 +7,15 @@ import {ListTree} from 'lucide-react'
 import {ChartNoAxesCombined} from 'lucide-react'
 import Changes from './Changes'
 import Forks from './Forks'
+import ResponseDashboard from './ResponseDashboard'
+import Compose from './Compose'
 import Questions from './Questions'
 import Brief from './Brief'
 import Review from './Review'
 import sample from '../sample.json'
 import {Project,schema,blank} from './project'
 import Landing from './Landing'
-import {Backups,PdfButton} from './Sharing'
+import {Backups} from './Sharing'
 
 const demo=schema.parse(sample)
 const sections=['Review','Scope Forks','Questions','Brief','Changes','Estimate','Timeline']
@@ -143,10 +145,8 @@ export default function Dashboard(){
   navigate(2,id)
  }}/>}
  {tab===2&&!isSample&&<Questions temporary={isTemporary} initial={focusId} key={p.id} p={p} update={next=>save({...store,projects:store.projects.map(t=>t.id===p.id?next:t)})} next={()=>navigate(3)}/>}
- {isSample&&tab===3&&v&&<PdfButton b={v} name={p.name} approved/>}
- {tab===3&&!isSample&&<Brief key={p.id} p={p} update={next=>save({...store,projects:store.projects.map(t=>t.id===p.id?next:t)})} next={()=>navigate(2)}/>}
- {isSample&&tab===2&&<section><h2>Questions by price impact</h2>{p.questions.map(q=><div className="row" key={q.id}><label>{q.priceImpact} impact</label><h3>{q.text}</h3>{q.answer&&<p>Approved client reply — “{q.answer}”</p>}</div>)}</section>}
- {isSample&&tab===3&&<section><h2>Deliverables · Version {v?.number}</h2>{v?.tasks.map(t=><div className="row" key={t.id}><h3>{t.text}</h3><p>Evidence · “{t.evidence[0].quote}”</p></div>)}<div className="row"><h3>Client responsibilities</h3><p>{isSample?'Supply photos and call visitors back.':p.findings.filter(f=>f.type==='responsibility'&&f.status==='confirmed').map(f=>f.evidence?.quote).join(', ')}</p></div><h3>Out of scope</h3><p>{v?.outOfScope.join(', ')}</p><h3>To be confirmed</h3><p>{v?.unresolved.join(', ')}</p></section>}
+ {tab===3&&<Brief key={p.id} p={p} update={next=>save({...store,projects:store.projects.map(t=>t.id===p.id?next:t)})} next={()=>navigate(2)}/>}
+ {isSample&&tab===2&&<div className="review work commLayout"><ResponseDashboard questions={p.questions}/><section><h2>Client message</h2><Compose name={p.name} open={p.questions.filter(q=>!q.answer)}/></section><section><h2>Questions by price impact</h2>{p.questions.map(q=><div className="row" key={q.id}><label>{q.priceImpact} impact</label><h3>{q.text}</h3>{q.answer&&<p>Approved client reply — “{q.answer}”</p>}</div>)}</section></div>}
  {tab===6&&<Timeline key={p.id} p={p} go={navigate}/>}
  {tab===4&&<Changes key={p.id} p={p} initial={focusId} update={next=>{
    if(isSample){add(next);navigate(4)}
@@ -164,7 +164,7 @@ export default function Dashboard(){
  }}/>
  <dialog aria-label="Privacy settings" ref={privacy}><h2>Privacy settings<button aria-label="Close" onClick={()=>privacy.current?.close()}><X/></button></h2>
  <h3>How review works</h3><p>BriefReady processes requests and PDFs without saving them by default. Local rules are the default, and model review requires permission for each masked preview.</p>
- <h3>Database backups</h3><p>Optional backups and shared questions are stored in SQLite. Deleting a browser project does not delete its backup or revoke an active link. Revoke links under Questions before deleting projects.</p>
+ <h3>Database backups</h3><p>Optional backups and shared questions are stored in the project database. Deleting a browser project does not delete its backup or revoke an active link. Revoke links under Questions before deleting projects.</p>
  <h3>Browser storage</h3><p>Standard projects use local storage on this device. Select Temporary project when creating a project to keep it in this tab until refresh or close.</p>
  <h3>Sharing</h3><p>Clipboard text, Markdown and JSON may contain personal details. Masking applies only to optional model requests.</p>
  {!isSample&&<button className="secondary mt-4" onClick={deleteProject}><Trash2/>Delete current project</button>}

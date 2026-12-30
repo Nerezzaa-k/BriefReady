@@ -14,16 +14,33 @@ const plan=z.object({
 })
 export type Plan=z.infer<typeof plan>
 const evidence=z.object({sourceId:id,start:z.number().int().nonnegative(),end:z.number().int().positive(),quote:id})
-const task=z.object({id,text:id,status:z.enum(['active','needs_review']),evidence:z.array(evidence).min(1)})
-const brief=z.object({number:z.number().int().positive(),tasks:z.array(task),outOfScope:z.array(id),unresolved:z.array(id),createdAt:z.iso.datetime({offset:true}),details:z.array(id).optional(),responsibilities:z.array(id).optional(),replies:z.array(id).optional(),reviewNotes:z.array(id).optional()})
+const task=z.object({functional:z.boolean().optional(),id,text:id,status:z.enum(['active','needs_review']),evidence:z.array(evidence).min(1)})
+const brief=z.object({
+ overview:z.array(id).optional(),
+ objectives:z.array(id).optional(),
+ audience:z.array(id).optional(),
+ quality:z.array(id).optional(),
+ technology:z.array(id).optional(),
+ deadline:z.array(id).optional(),
+ budget:z.array(id).optional(),
+ payments:z.array(id).optional(),
+ criteria:z.array(id).optional(),
+ signoff:z.array(id).optional(),
+ number:z.number().int().positive(),tasks:z.array(task),outOfScope:z.array(id),unresolved:z.array(id),createdAt:z.iso.datetime({offset:true}),details:z.array(id).optional(),responsibilities:z.array(id).optional(),replies:z.array(id).optional(),reviewNotes:z.array(id).optional()})
+const deliveryItem=z.object({
+ id,state:z.enum(['Pending','In progress','Completed']),owner:z.string().max(90),
+ requires:z.array(id),proof:z.string().max(1000),finished:timestamp
+})
+export type DeliveryItem=z.infer<typeof deliveryItem>
 export const schema=z.object({
+ delivery:z.record(z.string(),z.array(deliveryItem)).optional(),
  id,name:id.max(70),
  reviewedAt:timestamp,
  analysis:z.enum(['semantic','rules']).nullish(),
  estimate:plan.optional(),
  sources:z.array(z.object({id,kind:z.enum(['message','manual','reply']),text:z.string()})).min(1),
  findings:z.array(z.object({id,label:id,type:z.enum(['deliverable','feature','constraint','date','responsibility']),status:z.enum(['confirmed','unclear','missing','excluded']),evidence:evidence.nullable(),history:z.array(evidence).optional(),evolution:z.enum(['added','updated','repeated','conflict','deferred']).nullish()})),
- questions:z.array(z.object({id,findingId:id,text:z.string(),priceImpact:z.enum(['high','medium','low']),answer:z.string(),draft:z.string().optional(),approvedAt:timestamp})),
+ questions:z.array(z.object({id,findingId:id,text:z.string(),priceImpact:z.enum(['high','medium','low']),answer:z.string(),draft:z.string().optional(),approvedAt:timestamp,disposition:z.enum(['clarify','rejected']).nullish()})),
  versions:z.array(brief),draft:brief.nullish(),
  changes:z.array(decision.extend({id,sourceId:id,prior:z.array(decision).optional()}))
 }).refine(p=>{

@@ -55,7 +55,7 @@ export function Backups({p,restore,temporary}:{p:Project,restore:(p:Project)=>vo
  }
  return <><button className="secondary" title="Database backups" aria-label="Database backups" onClick={()=>{ref.current?.showModal();run('list')}}><Database/></button>
  <dialog ref={ref} aria-label="Database backups" className="backupBox"><h2>Database backups<button aria-label="Close" onClick={()=>ref.current?.close()}><X/></button></h2>
- <p>Save a full copy including original messages and versions in SQLite. Saving replaces the last backup for this project. Restoring creates a separate project.</p>
+ <p>Save a full copy including original messages and versions in the project database. Saving replaces the last backup for this project. Restoring creates a separate project.</p>
  <p>Access depends on this browser’s local key. Keep a JSON export before clearing browser data.</p>
  {temporary||p.id==='sample'?<p>Only standard projects can be backed up.</p>:<button disabled={busy} className="primary mt-4" onClick={()=>run('save')}>Back up this project</button>}
  <p role="status">{busy?'Working…':note||(!rows.length?'No backups yet.':'')}</p>
@@ -63,27 +63,38 @@ export function Backups({p,restore,temporary}:{p:Project,restore:(p:Project)=>vo
  </dialog></>
 }
 
-type Shared={questions:{id:string,text:string}[],answers:Record<string,string>,expires:number,matches:boolean}
-export function Share({p,load,disabled}:{p:Project,load:(id:string,value:string)=>void,disabled:boolean}){
+export type Shared={questions:{id:string,text:string}[],answers:Record<string,string>,expires:number,matches:boolean}
+export function Share({p,load,disabled,data,set}:{p:Project,load:(id:string,value:string)=>void,disabled:boolean,data:Shared|null,set:(data:Shared|null)=>void}){
  const ref=useRef<HTMLDialogElement>(null)
  const open=p.questions.filter(q=>!q.answer)
  const [ids,pick]=useState<string[]>([])
- const [data,set]=useState<Shared|null>(null),[link,url]=useState(''),[note,say]=useState(''),[busy,wait]=useState(false)
+ const [link,url]=useState(''),[note,say]=useState(''),[busy,wait]=useState(false)
+ const running=useRef(false)
  const key='briefready.link.'+p.id
- async function run(action:string){
-  wait(true);say('')
+ async function run(action:string,background=false){
+  if(running.current)return
+  running.current=true
+  wait(true);if(!background)say('')
   try{
    const token=action==='create'?secret():localStorage.getItem(key)
    const result:Shared|null=await post('portal',{owner:owner(),action,token,project:p.id,
      ...(action==='create'?{title:p.name,questions:open.filter(q=>ids.includes(q.id)).map(({id,text})=>({id,text}))}:{})})
    set(result)
+   if(action==='read'&&!result)say('The link expired or was revoked. Portal replies are no longer available.')
    if(result?.matches&&token){localStorage.setItem(key,token);url(location.origin+'/client#'+token)}
    else{localStorage.removeItem(key);url('')}
    if(action==='create')ref.current?.close()
    if(action==='revoke')say('Link revoked. Shared questions and replies removed from the database.')
-  }catch{say('Could not update the portal. Check storage, question length and the API.')}finally{wait(false)}
+  }catch{say('Could not refresh the portal. Counts may be outdated. Check storage and the API.')}finally{running.current=false;wait(false)}
  }
- useEffect(()=>{if(localStorage.getItem(key))run('read')},[key])
+ useEffect(()=>{try{if(localStorage.getItem(key))run('read')}catch{say('Browser storage unavailable.')}},[key])
+ useEffect(()=>{
+  if(!data)return
+  function refresh(){if(!document.hidden)run('read',true)}
+  const timer=setInterval(refresh,20000)
+  document.addEventListener('visibilitychange',refresh)
+  return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh)}
+ },[data?.expires,key])
  const count=data?Object.keys(data.answers).length:0
  return <div className="sharing">
  <div className="toolbar"><h3><Link2/>Client portal</h3>
@@ -93,7 +104,7 @@ export function Share({p,load,disabled}:{p:Project,load:(id:string,value:string)
  <p>{count} of {data.questions.length} answered · Expires {new Date(data.expires*1000).toLocaleDateString()}</p>
  {link&&<div className="linkTools"><a href={link} target="_blank" rel="noreferrer">Open portal <ArrowUpRight/></a>
  <button onClick={async()=>{try{await navigator.clipboard.writeText(link);say('Link copied.')}catch{say('Right-click Open portal to copy the link.')}}}><Copy/>Copy link</button></div>}
- <p>Local preview · This link works on this computer only.</p>
+ <p>{['localhost','127.0.0.1','[::1]'].includes(location.hostname)?'Local preview · This link works on this computer only.':'Anyone with this link can view and answer the shared questions.'}</p>
  {data.questions.map(item=>{
   const answer=data.answers[item.id],q=open.find(v=>v.id===item.id)
   if(!answer)return null
@@ -107,7 +118,7 @@ export function Share({p,load,disabled}:{p:Project,load:(id:string,value:string)
  </>}
  {note&&!ref.current?.open&&<p role="status">{note}</p>}
  <dialog ref={ref} aria-label="Share questions"><h2>Share questions<button aria-label="Close" disabled={busy} onClick={()=>ref.current?.close()}><X/></button></h2>
- <p>Anyone with the link can answer once per question for seven days. Only “{p.name}” and the selected questions are shared. Answers stay in SQLite until revocation or expiry.</p>
+ <p>Anyone with the link can answer once per question for seven days. Only “{p.name}” and the selected questions are shared. Answers stay in the project database until revocation or expiry.</p>
  {open.map(q=><label className="consent" key={q.id}><input type="checkbox" checked={ids.includes(q.id)} onChange={e=>pick(e.target.checked?[...ids,q.id]:ids.filter(i=>i!==q.id))}/>{q.text}</label>)}
  <button className="primary mt-4" disabled={busy||!ids.length||ids.length>30} onClick={()=>run('create')}>Create link</button>
  {ids.length>30&&<p>Choose up to 30 questions.</p>}{note&&<p role="alert">{note}</p>}</dialog></div>

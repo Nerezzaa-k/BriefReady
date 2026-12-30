@@ -16,7 +16,9 @@ def test_workspace(tmp_path):
         expect(page.locator('.finding')).to_have_count(7)
         page.screenshot(path='desktop.png',full_page=True)
         button('Open only').click()
-        expect(page.locator('.finding')).to_have_count(5)
+        # The sample includes an approved reply for the booking question.
+        expect(page.locator('.finding')).to_have_count(4)
+        expect(page.locator('.finding').filter(has_text='Approved reply')).to_have_count(0)
         button('All').click()
         expect(page.locator('.finding')).to_have_count(7)
         button('Dark mode').click()

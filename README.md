@@ -18,6 +18,14 @@ From a source checkout, use `python launch.py --build` with Node.js 24+ to regen
 
 Nandini covers product design, frontend, backend integration, evaluation and documentation. Development assistance is listed below.
 
+## Deploy the frontend and API together
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/Nerezzaa-k/BriefReady) uses the root Blueprint for a free Docker web service and free PostgreSQL database in Singapore. Confirm both plans show Free. The web service serves the static Next.js export and FastAPI under one origin. The database accepts internal connections only. The browser stores projects by default. Explicit backups and portal responses use PostgreSQL. Use fictitious client data.
+
+The free database expires after 30 days. Export important project JSON before expiry. A sleeping service can take about a minute to open. See [Render limits](https://render.com/docs/free). Check the homepage, `/demo`, `/benchmark`, `/api/health`, backup restore and a client link in a separate browser after deployment.
+
+The image copies only the website from the prebuilt judge kit. Rebuild with `python launch.py --build` and regenerate `python package_kit.py` after changing the UI, then commit the updated kit. Automatic deployment is off. For another PostgreSQL host install `psycopg[binary]>=3.2,<4` and supply the private connection string as BRIEFREADY_DATABASE_URL. Never commit credentials.
+
 ## Run locally with two servers
 
 Use Python 3.11+ and Node.js 24 or newer. From the repository root, open two terminals. Use a Python virtual environment for the API and tests.
@@ -51,6 +59,14 @@ Open http://127.0.0.1:3019/#workspace to return directly to the workspace. Choos
 3. Paste “Just a request form. We call them back.” Review and approve the proposed change.
 4. Approve version 1 in Brief. Download a PDF or Markdown file.
 5. Open Changes and ask “Can customers see free slots and book instantly instead?” Inspect the conflict and linked tasks before deciding.
+
+## Brief readiness
+
+Open Review and select any of the eight dimensions to filter findings, see why the decision matters and check the original wording. Clear filter returns to the full list. The percentage rounds the number of confirmed dimensions divided by eight. An unresolved item keeps its dimension open even when another item is confirmed. Exclusions alone earn no credit. Content ownership can inform both content and responsibilities. The fixed categories may need interpretation for non-web projects.
+
+Scope, features, timeline, budget and acceptance are flagged as blockers for a firm quote. These warnings do not prevent manual approval. The score follows findings and approved question replies, independently of later task edits. REQ numbers identify findings within the current review and can change after removal or re-analysis.
+
+Run `node --experimental-strip-types evaluation/readiness.mjs` for scoring checks and `python -m pytest e2e/test_readiness.py` against the running local build on port 8050.
 
 ## Quote a change
 
@@ -143,6 +159,20 @@ The database icon in the header opens manual backups. Saving writes the complete
 
 SQLite defaults to api/workspace.sqlite3. Set BRIEFREADY_DB to an absolute path on persistent storage to change it. The database contains plaintext client data. This local build has no account recovery, encrypted database or cross-device sync. Use sample data for demonstrations. Do not expose the local servers publicly.
 
+## Delivery checklist
+
+In Brief, approve a version to start tracking its deliverables and functional requirements. The Luna Salon sample is interactive and resets when you leave Brief. Open a task to inspect its source, assign an owner, link prerequisites or record a completion note. A tick marks work complete. The percentage counts completed tasks equally.
+
+Blocked tasks stay pending until their prerequisites are complete. A circular dependency cannot be selected. Reopening a prerequisite asks before resetting dependent work. Approving a new version retains unchanged tasks, reopens edited tasks and keeps previous versions read-only. When editing a draft, the checklist tracks the latest approved scope until the next approval.
+
+Owners and completion notes are internal. They are saved with browser projects, JSON exports and database backups, and excluded from client PDF and Markdown exports. Review the JSON before sharing. Run `node --experimental-strip-types evaluation/delivery.mjs` for dependency checks and `python -m pytest e2e/test_delivery.py` against the local app on port 8050.
+
+## Structured briefs
+
+Choose Brief after reviewing a request. The editor separates project context, scope, delivery terms and client acceptance. Enter one observable check per acceptance criterion. Record who signs off and when under Definition of done. Missing information stays marked To be confirmed. Manual entries do not close unanswered client questions or change the readiness score.
+
+New drafts route confirmed features, dates, platform, budget and approval wording into dedicated sections. Older drafts keep existing entries in their original sections. Approving saves a snapshot. Choose Edit draft to make a new version, then compare saved versions in Timeline. Run `python -m pytest e2e/test_sections.py` against the local server on port 8050.
+
 ## PDF export
 
 Choose a draft or saved version in Brief, then Export PDF. The API generates the selected document in memory with ReportLab. Task source quotes are optional. Approved replies and other brief fields may contain client data even when task quotes are off. Check before sharing. PDF fonts use Segoe UI and Georgia on Windows, or DejaVu Sans and Serif under /usr/share/fonts/truetype/dejavu on Linux. Check font coverage before exporting non-Latin text.
@@ -173,9 +203,25 @@ The default adapter is local. The optional compatible adapter requires server-si
 
 Create a new project, paste a request and press Review request. Select findings to see their source. Edit labels and statuses with the pencil or highlight text and use Add selection. Missing items cannot be confirmed without evidence. Re-running review replaces previous edits. The read-only sample illustrates the workspace. Choose Try with an editable copy or create a project to work with real data. Changes compares later requests to the latest approved brief. Rules may miss unusual phrases, overflag negations, or fail to recognize dates. Verify findings before relying on them. Unicode highlighting does not imply multilingual understanding. Offsets in project files count Unicode code points. Frameworks and icons are listed in package.json and requirements.txt. Codex assisted with implementation, styling, sample data and testing.
 
+## Client response dashboard
+
+Open Questions and select a count to inspect matching questions. On portal counts items on an active link. Answered counts distinct questions with an approved answer, a nonempty draft, a portal reply or a matched answer in the current session. These totals overlap. The progress bar groups approved, awaiting review, clarification and unanswered questions.
+
+Choose Review to inspect an answer. Rejected and flagged single replies stay open and can return to review. These decisions do not send messages. Approval updates the working draft. Combined answers remain temporary until approved. Portal data refreshes every 20 seconds while the Questions screen is visible. Check replies refreshes immediately. Revoking the link removes server copies, while saved local drafts and approvals remain.
+
+Run `node --experimental-strip-types evaluation/responses.mjs` and `python -m pytest e2e/test_responses.py` against the local service on port 8050.
+
+## Client messages
+
+Under Questions, choose Email or WhatsApp, select Friendly, Formal or Concise and edit the preview before copying. Follow-up includes only questions still open. The message includes the project name, so check for private information. Editing the question list or approving an answer regenerates the preview while retaining the format and tone. Copy beside a question copies just its wording. No message is sent by BriefReady.
+
+Choose Multiple answers to paste one reply, then Match answers. Separate answers with new lines or use numbered responses. The app suggests matches by number or topic against the current open questions. Check the pairing, especially if questions were reordered or previously answered. Leave unrelated text unmatched. When answers conflict, review the original before proceeding. Choose Review answer and approve each proposed update separately. Unapproved combined messages stay in memory until you leave Questions. Use the one-answer mode for a saved pending reply.
+
+Run `node --experimental-strip-types evaluation/communication.mjs` and `python -m pytest e2e/test_communication.py` with the local app running on port 8050.
+
 ## Questions and briefs
 
-Review your findings before generating questions. Once questions or a draft brief are saved the review locks to protect source references. Copy questions takes up to five unanswered items in impact order. Select one question per reply. Check the proposal, then approve it or keep it pending. Uncertain answers may require clarification. The rule-based processor does not interpret arbitrary multi-part replies reliably.
+Review your findings before generating questions. Once questions or a draft brief are saved the review locks to protect source references. Copy questions takes up to five unanswered items in impact order. Copy message uses the editable preview. Matching uses rules and can miss unfamiliar phrasing or answers combined into a single sentence. Review any proposed changes before approval.
 
 Open Brief to edit a working draft. Changes to tasks are attributed to manual input. Approve a version to preserve a snapshot. The version picker controls which content gets copied or downloaded as Markdown. All versions remain in browser storage and project JSON. To move from an earlier local port, export your project there and import it here.
 

@@ -1,0 +1,25 @@
+.auditPanel{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:24px;row-gap:10px;container-type:inline-size}
+.auditSummary{display:flex;gap:15px;align-items:center;color:var(--dim);font-size:12px}
+.auditSummary h2{font-size:17px;color:var(--text);margin:0 0 3px}
+.auditSummary b{color:var(--gold);font-weight:550}
+.auditRing{padding:6px;border-radius:50%;flex:none}
+.auditRing strong{display:grid;place-items:center;border-radius:50%;width:68px;height:68px;background:var(--panel);font-size:23px;letter-spacing:-.05em;color:var(--text);font-weight:600}
+.auditNext{color:var(--accent);padding:4px 0 0;font-size:12px;font-weight:600}
+.auditGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 7px}
+.auditGrid button{justify-content:flex-start;text-align:left;border:1px solid var(--rule);border-radius:8px;gap:7px;padding:7px 9px;font-size:12px;line-height:1.4;color:var(--text);min-width:0}
+.auditGrid button[aria-pressed=true]{background:color-mix(in srgb,var(--mint) 8%,var(--panel));border-color:var(--mint)}
+.auditGrid small{display:block;color:var(--dim);text-transform:capitalize;font-size:11px;font-weight:420}
+.auditGrid svg{color:var(--dim)}
+.auditGrid [data-state=confirmed] svg{color:var(--mint)}
+.auditGrid [data-state=unclear] svg{color:var(--gold)}
+.auditDetail,.auditHelp{grid-column:1/-1;font-size:13px;color:var(--dim)}
+.auditDetail{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--edge);padding-top:12px}
+.auditDetail strong{color:var(--text);margin-right:8px}
+.auditDetail button{flex:none;color:var(--accent)}
+.auditAsk{color:var(--text);margin-top:4px;font-weight:520}
+.auditHelp summary{cursor:pointer;font-size:12px;width:fit-content}
+.auditHelp[open] summary{margin-bottom:5px}
+.locate .auditRef{display:block;font:500 10px/1.6 'Inter Variable',sans-serif;color:var(--dim);letter-spacing:.03em}
+@container (max-width:880px){.auditGrid,.auditSummary{grid-column:1/-1}.auditRing strong{width:52px;height:52px;font-size:19px}}
+@container (max-width:570px){.auditGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.auditGrid button{padding:6px;gap:5px}.auditDetail{align-items:start;flex-direction:column}.auditDetail button{padding-left:0}}
+@container (max-width:305px){.auditGrid button{font-size:11px}.auditGrid svg.lucide{width:13px}.auditGrid button span{min-width:0}}

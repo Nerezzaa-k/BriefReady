@@ -1,0 +1,22 @@
+.commLayout{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.commSwitch{display:flex;background:var(--bg);border:1px solid var(--edge);padding:4px;border-radius:10px;gap:4px;margin:16px 0}
+.commSwitch button{flex:1;min-width:0;color:var(--dim);font-size:13px;min-height:36px;padding:6px;gap:6px}
+.commSwitch button[aria-pressed=true]{background:var(--panel);color:var(--accent);box-shadow:0 1px 4px #0001;border:1px solid var(--edge);font-weight:600}
+.commOptions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 4px;font-size:12px;color:var(--dim)}
+.commOptions label{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:var(--dim)}
+.commOptions select{color:var(--text);padding:5px 9px;border-radius:7px;background:var(--panel);border:1px solid var(--edge);font:500 13px 'Inter Variable',sans-serif;letter-spacing:normal;max-width:100%;appearance:auto}
+.commOptions button[aria-pressed=true]{color:var(--mint);background:color-mix(in srgb,var(--mint) 9%,var(--panel))}
+.compose textarea{height:260px;font-size:14px;line-height:1.6;background:var(--bg);padding:16px;border-radius:9px}
+.commLayout .commFoot{font-size:12px;color:var(--dim);margin:12px 0 0;line-height:1.55}
+.commEdit{border-top:1px solid var(--edge);padding-top:18px;margin-top:19px}
+.commEdit summary{cursor:pointer;color:var(--text);font-size:15px;font-weight:600}
+.commLayout .commCopy{margin-left:auto;color:var(--dim);font-size:12px;padding:6px;gap:5px}
+.matchRow{padding:16px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.matchLabel{color:var(--accent);font-size:12px;font-weight:600}
+.matchRow blockquote{border-left:3px solid #dfa267;padding-left:12px;margin:9px 0;line-height:1.5;color:var(--text);font:18px/1.45 Georgia,serif}
+.work .matchRow .pick{margin-top:4px;text-overflow:ellipsis}
+.matchRow p{font-size:13px;margin:8px 0}
+.matchRow .proposal{border-color:var(--mint)}
+.commLayout .multiReply textarea{min-height:130px;line-height:1.65}
+@media(max-width:940px){.commLayout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.commSwitch button{font-size:12px}.commOptions button{padding:6px}.compose textarea{font-size:16px}.commLayout .toolbar{flex-wrap:wrap}}
