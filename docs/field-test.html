@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady | Freelancer walkthrough</title>
+<style>
+*{box-sizing:border-box}body{background:#fcfbf3;color:#103e34;max-width:740px;margin:auto;padding:36px 20px;font:17px/1.55 system-ui}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #bed1c6;padding-bottom:18px}h1{font:normal clamp(34px,6vw,54px)/1.1 Georgia;margin:32px 0 12px}
+section{background:white;border:1px solid #d1ded5;border-radius:15px;margin:16px 0;padding:20px}h2{font-size:20px;margin:0}
+a,button{display:inline-block;font:inherit;font-weight:600;background:#103e34;color:white;padding:11px 18px;border-radius:9px;text-decoration:none;border:0;cursor:pointer}
+select,textarea{width:100%;padding:10px;font:inherit;color:inherit;background:#fff;border:1px solid #718d82;border-radius:8px;margin:8px 0}
+blockquote{background:#f8edd9;padding:14px;margin:14px 0}label{display:block;margin-top:12px}small{color:#45645b} :focus-visible{outline:3px solid #c75416;outline-offset:3px}
+</style><header><strong>BriefReady</strong><small>EPIDIC &nbsp; / &nbsp; FIELD TEST</small></header>
+<h1>What would you quote?</h1>
+<p>Try a fictional project as a freelancer. Keep this page open and return after each task. If you get stuck, record where and move on.</p>
+<p><small>Participation is optional. This form sends nothing. BriefReady processes the example on its server. Leave out names, contact details and real client data. You can close this page at any time.</small></p>
+<a href="https://epidic-briefready.onrender.com/" target="_blank" rel="noopener">Open BriefReady ↗</a>
+<form>
+<section><h2>01 &nbsp; Review the request</h2><p>Start a brief for Studio Willow. Find anything you need clarified before quoting. Which work is excluded?</p>
+<blockquote>Build a modern one-page salon site with booking ASAP. I'll send the photos. No online payments.</blockquote></section>
+<section><h2>02 &nbsp; Agree on the scope</h2><p>Use this reply to update the brief. Save an approved version and find the checklist.</p><blockquote>Just a request form. We call them back.</blockquote></section>
+<section><h2>03 &nbsp; Handle a late request</h2><p>Check whether the following change fits the approved brief. Leave it undecided and find it in the timeline.</p><blockquote>Can customers see free slots and book instantly instead?</blockquote></section>
+<section><h2>04 &nbsp; Check a second example</h2><p>Review this as a separate project. Which items, if any, would you correct?</p><blockquote>Build a website for a bike shop. Budget ₹42,000. No login.</blockquote></section>
+<label>How did you navigate?<select name="input" required><option value="">Choose one</option><option>Keyboard only</option><option>Touch</option><option>Mouse or mixed</option><option>Other</option></select></label>
+<label>What was included in the first agreement, and what would change the price?<textarea name="understanding" required></textarea></label>
+<label>Where did you hesitate or need help? Include any incorrect findings.<textarea name="observations" required></textarea></label>
+<label>What would make you use this for your next project?<textarea name="suggestion"></textarea></label>
+<button>Download my answers</button>
+<p role="status"></p><small>Review the downloaded file before sharing it privately with the organizer. No answers are uploaded automatically.</small></form>
+<script>
+document.querySelectorAll('section').forEach((section,i)=>{
+ const label=document.createElement('label')
+ label.textContent='Task '+(i+1)+' outcome'
+ const select=document.createElement('select')
+ select.name=['review','agreement','change','secondExample'][i]
+ select.required=true
+ select.add(new Option('Choose one',''))
+ for(const outcome of ['Completed independently','Completed with help','Blocked','Skipped'])select.add(new Option(outcome))
+ label.append(select)
+ section.append(label)
+})
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ const file=new Blob([JSON.stringify(Object.fromEntries(new FormData(e.target)),null,2)],{type:'application/json'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file)
+ a.download='briefready-feedback.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+ document.querySelector('[role=status]').textContent='Download requested. Check your downloads for briefready-feedback.json.'
+}
+</script></html>

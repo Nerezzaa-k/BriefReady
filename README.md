@@ -4,11 +4,27 @@ BriefReady turns a client message into an evidence-backed project brief. Review 
 
 HackTheFuture · BuildX · Round 2 | Nandini · Product Designer & Full-Stack Developer
 
+**[Open BriefReady](https://epidic-briefready.onrender.com/) · [Guided demo](https://epidic-briefready.onrender.com/demo) · [Evaluation dashboard](https://epidic-briefready.onrender.com/benchmark)**
+
+[Round 2 PDF](docs/Epidic-BriefReady-Round2.pdf) · [42-second walkthrough](https://github.com/Nerezzaa-k/BriefReady/raw/refs/heads/main/docs/BriefReady-demo.mp4) · [Download the judge kit](https://github.com/Nerezzaa-k/BriefReady/raw/refs/heads/main/docs/BriefReady-kit.zip)
+
+## Try the project
+
+In the guided demo, review the message and choose the callback form. Apply the reply and check which work is excluded. Change the reply before approval to compare live scheduling. Approve the sample brief and export the PDF.
+
+The free server may take about a minute to wake up. Use fictional text. Review sends messages to the hosted API. Save a JSON copy of important work before the temporary database expires.
+
 ![Review a client request](docs/review.png)
 
-## Round 2 review
+## Validation
 
-[Project report](docs/Epidic-BriefReady-Round2.pdf) · [43-second walkthrough](docs/BriefReady-demo.mp4) · [Download the judge kit](https://github.com/Nerezzaa-k/BriefReady/raw/refs/heads/main/docs/BriefReady-kit.zip)
+The API suite passed 137 tests. Run `python -m pytest api -q` with the backend dependencies installed. Run `python evaluation/live_check.py` to send six fictional messages to the public API. The recorded run passed all selected status checks and matched 16 source spans. Two examples also marked “shop” as a deliverable when it described a business. Check findings manually before pricing work.
+
+**Feedback pending.** [Download the field test](https://github.com/Nerezzaa-k/BriefReady/raw/refs/heads/main/docs/field-test.html) and open the saved HTML file in a browser. Participants can download responses locally and decide whether to share them privately. Keep responses outside this public repository.
+
+For Round 3, test 12 mixed PDFs, add 20 Hindi and Hinglish replies with tentative dates, and observe five freelancers including a keyboard-only session. With consent, record independent completions, requests for help and blockers by task. Count skipped tasks separately. Check whether participants distinguish callback requests from instant scheduling and spot the extra shop deliverable. Fix the most frequent blocker and retest it.
+
+## Local fallback
 
 1. Extract the kit in a writable folder. Use Python 3.11–3.13 with pip and internet for the first launch. The frontend is prebuilt.
 2. Double-click **Start BriefReady.cmd** on Windows or run `python launch.py`. On Linux use `python3 launch.py` with venv and DejaVu installed. Setup creates a virtual environment and checks the optional MiniLM download. If the model is unavailable, rules still work.
@@ -135,7 +151,7 @@ The [20 labelled examples](evaluation/requests.json) are synthetic development c
 
 Choose Timeline or visit http://127.0.0.1:3019/#timeline. Search the reviewed client messages, approved replies, version contents and change records. Expand a card for the related question, quotes or affected tasks. Open a pending change to review it against the latest version. The approved scope panel compares the selected version with its predecessor and exports the selected snapshot as PDF.
 
-Dates come from the workspace clock at review, reply approval, version approval and change decisions. A thread shares one review time. Older records without timestamps are labelled and grouped in workflow order. Approvals are recorded by the freelancer. They do not authenticate client identity or constitute an electronic signature. The timeline uses project data and travels with JSON exports and SQLite backups. Reviewing replacement text before locking a brief replaces the source messages and findings. Temporary projects still disappear on refresh or close.
+Dates come from the workspace clock at review, reply approval, version approval and change decisions. A thread shares one review time. Older records without timestamps are labelled and grouped in workflow order. Approvals are recorded by the freelancer. They do not authenticate client identity or constitute an electronic signature. The timeline uses project data and travels with JSON exports and database backups. Reviewing replacement text before locking a brief replaces the source messages and findings. Temporary projects still disappear on refresh or close.
 
 ## Scope risk radar and cost simulator
 
@@ -155,7 +171,7 @@ In a standard project, go to Questions and choose Share questions. Select up to 
 
 Choose Check replies, Use reply, Review reply and Approve reply to update the draft. If you edited the question after creating the link, check its previous wording before manually copying the answer. Revoking removes the shared session, including any unreviewed replies. Revoke before deleting a local project. Expired links stop working at the deadline and the database cleans up expired rows on the next storage request.
 
-The database icon in the header opens manual backups. Saving writes the complete project (up to 2 MB) to SQLite and replaces the previous backup. Restoring creates a separate project with its version history. It does not transfer a live client link. Temporary projects cannot be backed up or shared through the portal. Browser storage contains access keys. Clearing it loses access to backups and link controls. JSON exports do not include these keys.
+The database icon in the header opens manual backups. Saving writes the complete project (up to 2 MB) to PostgreSQL on Render or SQLite locally and replaces the previous backup. Restoring creates a separate project with its version history. It does not transfer a live client link. Temporary projects cannot be backed up or shared through the portal. Browser storage contains access keys. Clearing it loses access to backups and link controls. JSON exports do not include these keys.
 
 SQLite defaults to api/workspace.sqlite3. Set BRIEFREADY_DB to an absolute path on persistent storage to change it. The database contains plaintext client data. This local build has no account recovery, encrypted database or cross-device sync. Use sample data for demonstrations. Do not expose the local servers publicly.
 
@@ -179,7 +195,7 @@ Choose a draft or saved version in Brief, then Export PDF. The API generates the
 
 ## Reviewing a conversation
 
-In a new project, paste the first client message, choose **Add message** and enter each follow-up in order. Choose **Review conversation**. The local API accepts up to 20 messages and 12,000 characters including separators. Conversation review never sends the thread to an external provider.
+In a new project, paste the first client message, choose **Add message** and enter each follow-up in order. Choose **Review conversation**. The API accepts up to 20 messages and 12,000 characters including separators. Conversation review never sends the thread to an external provider.
 
 Select a finding to see the matching message. For an item with history, select an earlier quote to inspect its context. Repeated requests are grouped across messages. Explicit corrections can update an earlier item. Conflicts and deferred work stay out of the active checklist pending review. Source numbers are preserved in exported projects and task references. Matching uses English keywords and exact phrases, so inspect paraphrases, separate milestones and multiple budgets manually. Use Changes for new requests after approval.
 
@@ -195,7 +211,7 @@ The React and TypeScript client uses local storage, Zod validation and versioned
 
 MiniLM compares each sentence with example intents. Explicit action wording and a similarity threshold are required before new user actions can be confirmed. A similarity score is not a probability. Other suggestions require manual review. Quantities, exclusions and milestone labels use rules. Source spans verify wording, not the interpretation. The review displays Rules only if inference is unavailable or the input exceeds 200 sentences. The optional masked provider remains separate and requires consent. Run python -m pytest test_semantic.py from api after installation to exercise inference and fallback.
 
-Standard projects are readable in the current browser profile. Temporary projects disappear on refresh or close. Exports and clipboard data include original text. The local API receives unmasked messages. Masking is only for optional model review. Verify masks yourself. A hosted API would receive client data, so use synthetic requests for demonstrations.
+Standard projects are readable in the current browser profile. Temporary projects disappear on refresh or close. Exports and clipboard data include original text. The configured API receives unmasked messages. Masking is only for optional model review. Verify masks yourself. The public demo processes requests on Render, so use synthetic requests for demonstrations.
 
 The default adapter is local. The optional compatible adapter requires server-side BRIEFREADY_ADAPTER=compatible, BRIEFREADY_MODEL_URL (HTTPS chat completions endpoint), BRIEFREADY_MODEL and BRIEFREADY_MODEL_KEY. Never put keys in the web app. The model path requires per-review consent and a matching preview. It was tested with a simulated provider only. BRIEFREADY_API overrides the web proxy target at build time.
 
@@ -227,13 +243,13 @@ Open Brief to edit a working draft. Changes to tasks are attributed to manual in
 
 ## Scope Forks
 
-Choose Compare options after reviewing a request. Each open unclear finding can be compared using two suggested approaches. The local API verifies the phrase against the original and applies topic templates. Unknown topics compare including or excluding the work. Neither option is evidence. Choose one approach, ask about both, or suggest something else. Copy the question or transfer it to Questions. The sample creates a separate editable project for this step.
+Choose Compare options after reviewing a request. Each open unclear finding can be compared using two suggested approaches. The API verifies the phrase against the original and applies topic templates. Unknown topics compare including or excluding the work. Neither option is evidence. Choose one approach, ask about both, or suggest something else. Copy the question or transfer it to Questions. The sample creates a separate editable project for this step.
 
 Enter the actual client response in Questions. Approving the proposed update resolves the fork. A bare option letter is ambiguous, so obtain a reply that describes the choice. Switching topics clears unsaved preview text. A question transferred to Questions is saved in your browser.
 
 ## Change review
 
-Approve a brief before comparing a later request. A pending item is saved with Keep pending. Decisions made on the sample create an editable copy. The browser sends the request, latest approved brief and relevant sources to the local API. NetworkX traces exact source spans through decisions to tasks. English topic rules and word overlap propose likely matches. Tasks sharing the same span are linked. Budget and timing topics flag the entire delivery. Suggestions may overmatch or miss indirect dependencies. Correct the checkboxes before deciding.
+Approve a brief before comparing a later request. A pending item is saved with Keep pending. Decisions made on the sample create an editable copy. The browser sends the request, latest approved brief and relevant sources to the API. NetworkX traces exact source spans through decisions to tasks. English topic rules and word overlap propose likely matches. Tasks sharing the same span are linked. Budget and timing topics flag the entire delivery. Suggestions may overmatch or miss indirect dependencies. Correct the checkboxes before deciding.
 
 Reject leaves the brief unchanged. Accept creates a review note in the working draft and flags matching tasks without changing their text. Check any exclusions, edit the scope manually, and review each flag before approving a new version. Unmatched requests never add deliverables automatically. History stays in project JSON. A pending request is rechecked against a newer approved version when reopened.
 
