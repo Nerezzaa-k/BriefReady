@@ -1,0 +1,27 @@
+.sharing{background:var(--bg);border:1px solid var(--edge);padding:14px 16px;border-radius:10px;margin:18px 0;overflow-wrap:anywhere}
+.sharing h3,.linkTools,.linkTools a,.clientPage .topNav span,.clientQ strong,.clientPage .received,.progressLine{display:flex;align-items:center;gap:8px}
+.sharing h3{font-size:15px}
+.sharing .toolbar{flex-wrap:wrap;gap:6px}
+.linkTools{margin-top:12px;flex-wrap:wrap}
+.linkTools a{color:var(--mint);font-size:14px;font-weight:560}
+.incoming{padding:13px 0;border-top:1px solid var(--edge);margin:10px 0}
+.incoming .secondary{margin-top:10px}
+.sharing dialog,.backupBox{width:min(490px,94vw);text-align:left}
+.sharing .consent{align-items:flex-start;margin-top:16px;text-transform:none;letter-spacing:0;font:14px/1.55 'Inter Variable',sans-serif}
+.sharing .consent input{flex:none;margin-top:4px}
+.backupBox p{white-space:normal;margin:10px 0}
+.backupBox strong{overflow-wrap:anywhere}
+.clientPage .topNav,.clientBody{max-width:720px}
+.clientBody{width:90%;margin:auto;padding:60px 0 80px}
+.clientPage .topNav span{font-size:13px}
+.clientPage h1{font-size:clamp(39px,6vw,64px);margin:12px 0 18px;text-wrap:wrap;overflow-wrap:anywhere}
+.clientPage .progressLine{justify-content:space-between;flex-wrap:wrap;margin-top:28px;font-size:14px}
+.clientPage progress{width:100%;height:7px;accent-color:var(--accent);margin:10px 0 20px}
+.clientPage progress::-webkit-progress-bar{background:#e4e8df;border-radius:10px}
+.clientPage progress::-webkit-progress-value{background:#23634c;border-radius:10px}
+.clientQ{padding:26px 30px;border:1px solid var(--edge);background:white;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #173a3106}
+.clientQ label{font:530 18px/1.45 'Inter Variable',sans-serif;text-transform:none;letter-spacing:-.02em;margin:10px 0;color:var(--text);overflow-wrap:anywhere}
+.clientQ textarea{min-height:92px;font-size:16px;margin-top:4px;background:#fcfbf7}
+.clientQ strong,.clientPage .received{color:var(--accent);font-weight:550}
+.clientPage .received{margin:14px 0;padding:12px;background:#e3f0e5;border-radius:8px}
+@media(max-width:600px){.clientBody{padding:34px 0}.clientQ{padding:20px}.clientQ label{font-size:16px}.clientPage .topNav span{font-size:11px}.shell header button[aria-label="Database backups"]{padding:5px}}

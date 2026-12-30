@@ -12,7 +12,7 @@ def request(text,quote):
  ('Include login.','login','Email link'),
  ('Make it modern.','modern','Quiet and minimal'),
  ('Send ASAP.','ASAP','Review draft'),
- ('No booking needed.','booking','Include now'),
+ ('Maybe skip booking.','booking','Include now'),
  ('Maybe a logo.','logo','Include now'),
  ('We can send the photos.','We can send the photos','Client supplies')
 ])
@@ -23,6 +23,9 @@ def test_pairs(text,quote,option):
     assert data['options'][0]['title']==option
     assert len(data['options'])==2
     assert all(o['outcome'] and o['requires'] for o in data['options'])
+
+def test_exclusion_is_not_a_fork():
+    assert client.post('/forks',json=request('No booking needed.','booking')).status_code==422
 
 def test_wrong_source():
     data=request('We want booking.','booking')

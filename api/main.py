@@ -6,12 +6,16 @@ from models import Model, Finding, Project
 from workflow import router
 from forks import router as forks_router
 from changes import router as changes_router
+from storage import router as storage_router
+from document import router as document_router
 
 app = FastAPI(title="BriefReady")
 app.include_router(router)
 app.include_router(forks_router)
 app.include_router(changes_router)
 app.include_router(privacy_router)
+app.include_router(storage_router)
+app.include_router(document_router)
 
 @app.middleware("http")
 async def no_store(request, call_next):
@@ -30,6 +34,8 @@ def health():
 class Review(Model):
     findings: list[Finding]
     unverified: list[str]
+    semantic: bool
+    notice: str | None = None
 
 @app.post('/extract', response_model=Review)
 def extract(payload: ExtractInput):

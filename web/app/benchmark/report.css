@@ -1,0 +1,43 @@
+.bench{--text:#173e33;--raised:#f1f3ec;--accent:#207356;color:#183c32;background:#faf9f4;min-height:100vh;padding-bottom:60px}
+.bench .sheet{width:min(1160px,92%);margin:auto}
+.bench .bar,.bench a,.bench .intro,.bench .controls,.bench .controls>div,.bench label,.bench .cases button{display:flex;align-items:center;gap:9px}
+.bench .bar,.bench .intro,.bench .controls{justify-content:space-between}
+.bench .bar{height:72px;border-bottom:1px solid #dddcd2;font-size:13px;font-weight:550}
+.bench a:first-child{font: bold 22px Georgia}
+.bench .intro{padding:36px;background:#193e34;color:white;border-radius:17px;margin:26px 0}
+.bench .intro b,.bench .detail>b{font:600 11px monospace;letter-spacing:1px;color:#ffd49a}
+.bench h1{font:clamp(32px,4vw,52px)/1.12 Georgia;letter-spacing:-.045em;margin:11px 0}
+.bench .intro p{color:#d3e2da}
+.bench .intro button{background:#ffbc7b;color:#173e33;padding:13px 21px;border-radius:9px;white-space:nowrap}
+.bench .intro small{display:block;text-align:center;margin-top:9px;max-width:190px}
+.bench .controls,.bench .controls>div{flex-wrap:wrap;gap:4px}
+.bench .controls button[aria-pressed=true]{color:white;background:#225449}
+.bench label{border:1px solid #d9dcd4;padding:8px 13px;border-radius:9px;background:white}
+.bench input{width:160px}
+.bench .metrics,.bench .inspect,.bench .compare{display:grid;gap:15px;margin:18px 0;grid-template-columns:repeat(4,1fr)}
+.bench .metrics>div,.bench .inspect>div,.bench .emptyResult{background:white;border:1px solid #deded5;border-radius:13px;padding:20px;min-width:0}
+.bench .metrics strong{display:block;font:40px Georgia;margin:6px 0}
+.bench i{font:20px Georgia;color:#68766e}
+.bench .metrics>div>div{background:#eee;height:5px;margin:12px 0;border-radius:6px;overflow:hidden}
+.bench .metrics>div>div>div{background:#2a876a;height:100%}
+.bench small{color:#596762;font-size:12px}
+.bench .intro small{color:#e4ede9}
+.bench .inspect{grid-template-columns:30% 1fr;align-items:start}
+.bench .inspect .cases{max-height:430px;overflow:auto;padding:10px}
+.bench .cases b{display:block;padding:8px 10px}
+.bench .cases button{width:100%;text-align:left;padding:14px 10px}
+.bench .cases span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.bench .cases button[aria-pressed=true]{background:#fceacb}
+.bench .cases svg{color:#157458}
+.bench .cases svg[aria-label="Needs review"],.bench .miss{color:#a43e1d}
+.bench .detail>b{color:#27654d}
+.bench blockquote{font:22px/1.45 Georgia;margin:13px 0 18px}
+.bench .compare{grid-template-columns:1fr 1fr}
+.bench .method{background:#f8f6ef;border-radius:10px;padding:14px;font-size:13px}
+.bench .method+div{background:#eaf4ed}
+.bench .method span{display:inline-block;border:1px solid #d7ded7;margin:7px 5px 5px 0;background:white;padding:3px 7px;border-radius:5px}
+.bench summary{cursor:pointer;font-size:13px;font-weight:600}
+.bench details p{margin:10px 0}
+@media(max-width:800px){.bench .intro{padding:23px;align-items:start;flex-direction:column;gap:16px}.bench .metrics{grid-template-columns:1fr 1fr;gap:8px}.bench .inspect,.bench .compare{grid-template-columns:1fr}.bench .inspect .cases{max-height:195px}.bench .metrics>div{padding:11px;font-size:12px}.bench .controls button{font-size:12px;padding:7px}.bench label{margin-top:10px;width:100%}.bench .bar a{font-size:12px}.bench .bar a:first-child{font-size:18px}.bench blockquote{font-size:19px}}
+
+.bench .intro h1{color:#fff9e9;opacity:1;display:block;visibility:visible}.bench .controls input{background:transparent;border:none;color:#193e34;font:inherit;padding:0;height:auto}.bench .controls input::placeholder{font:inherit;letter-spacing:normal}

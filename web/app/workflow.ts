@@ -6,7 +6,7 @@ export type Props={p:Project,update:(p:Project)=>void,next:()=>void}
 export type Proposal={action:'task'|'detail'|'responsibility'|'exclude'|'clarify',text:string,exclusion:string,responsibility:string}
 
 export function openItems(p:Project){
- return p.findings.filter(f=>f.status!=='confirmed'&&!p.questions.some(q=>q.findingId===f.id&&q.answer)).map(f=>f.evidence?f.label+' — '+f.evidence.quote:f.label)
+ return p.findings.filter(f=>!['confirmed','excluded'].includes(f.status)&&!p.questions.some(q=>q.findingId===f.id&&q.answer)).map(f=>f.evidence?f.label+' — '+f.evidence.quote:f.label)
 }
 export function draftOf(p:Project):Brief{
  const prev=p.versions.at(-1)
@@ -17,7 +17,7 @@ export function draftOf(p:Project):Brief{
  tasks:confirmed.filter(f=>['deliverable','feature'].includes(f.type)).map(f=>({id:f.id,text:f.evidence!.quote,status:'active',evidence:[f.evidence!]})),
  responsibilities:confirmed.filter(f=>f.type==='responsibility').map(f=>f.evidence!.quote),
  details:confirmed.filter(f=>['constraint','date'].includes(f.type)).map(f=>f.label+' — '+f.evidence!.quote),
- outOfScope:[],unresolved:openItems(p),replies:[]}
+ outOfScope:p.findings.filter(f=>f.status==='excluded'&&f.evidence).map(f=>f.evidence!.quote),unresolved:openItems(p),replies:[]}
 }
 export function sourceFor(kind:'manual'|'reply',text:string){
  const source={id:crypto.randomUUID(),kind,text}
@@ -27,7 +27,7 @@ export function approve(p:Project,q:Question,proposal:Proposal){
  if(proposal.action==='clarify'||!q.draft?.trim())return p
  const answer=q.draft.trim()
  const {source,evidence}=sourceFor('reply',answer)
- const next={...p,sources:[...p.sources,source],questions:p.questions.map(item=>item.id===q.id?{...item,answer,draft:''}:item)}
+ const next={...p,sources:[...p.sources,source],questions:p.questions.map(item=>item.id===q.id?{...item,answer,draft:'',approvedAt:new Date().toISOString()}:item)}
  const d=draftOf(p)
  const draft={...d,unresolved:openItems(next),replies:[...d.replies??[],q.text+' — '+answer]}
  const {action,text,exclusion,responsibility}=proposal
@@ -39,6 +39,8 @@ export function approve(p:Project,q:Question,proposal:Proposal){
 }
 export function origin(p:Project,task:Task){
  const kinds=task.evidence.map(e=>p.sources.find(s=>s.id===e.sourceId)?.kind)
+ const numbered=task.evidence[0]?.sourceId.match(/^message-(\d+)$/)
+ if(numbered)return 'Client message '+numbered[1]
  return kinds.includes('manual')?'Manual':kinds.includes('reply')?'Approved reply':'Client message'
 }
 export function markdown(p:Project,b:Brief,version:string){

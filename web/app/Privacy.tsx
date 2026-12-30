@@ -25,7 +25,7 @@ export default function Privacy({message,busy,send}:Props){
  }
  return <details className="privacy" onToggle={e=>{if(!e.currentTarget.open)allow(false)}}>
  <summary><ShieldCheck/>Privacy &amp; masking</summary>
- <p>Review request uses the BriefReady API for processing. Only an optional model review shares a masked copy with a provider.</p>
+ <p>Review request uses the BriefReady API for processing. Only an optional external review shares a masked copy with a provider.</p>
  <label htmlFor="private-terms">Names or phrases to mask</label>
  <input id="private-terms" value={names} disabled={busy} onChange={e=>setNames(e.target.value)} placeholder="Separate names with commas" maxLength={1200}/>
  <p>Email addresses and phone numbers are masked automatically where detected. Check for missed details.</p>

@@ -9,7 +9,7 @@ def test_workspace(tmp_path):
         errors=[]
         page.on('pageerror',lambda e:errors.append(e))
         page.set_default_timeout(10000)
-        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019'))
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019')+'/#workspace')
         button=lambda s:page.get_by_role('button',name=s,exact=True)
         expect(button('New project')).to_be_enabled()
         page.evaluate('document.fonts.ready')
@@ -39,10 +39,10 @@ def test_workspace(tmp_path):
             button('Export JSON').click()
         path=tmp_path/'copy.json'
         download.value.save_as(path)
-        page.locator('[type=file]').set_input_files(str(path))
+        page.locator('[type=file][accept=".json"]').set_input_files(str(path))
         expect(page.locator('select option:checked')).to_have_text('Studio (import)')
         path.write_text('{}')
-        page.locator('[type=file]').set_input_files(str(path))
+        page.locator('[type=file][accept=".json"]').set_input_files(str(path))
         expect(page.get_by_role('alert').filter(has_text='Invalid project')).to_be_visible()
         expect(page.locator('textarea')).to_have_value(msg)
         page.locator('.empty button').click()

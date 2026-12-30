@@ -69,3 +69,8 @@ def test_invalid_input_not_echoed():
     response=client.post('/extract',json={'message':message,'consent':'yes'})
     assert response.status_code==422
     assert 'Alice' not in response.text
+
+def test_invalid_provider_keeps_local_findings(configured,monkeypatch):
+    monkeypatch.setattr(privacy.Compatible,'propose',lambda self,text:None)
+    result=client.post('/extract',json=request()).json()
+    assert result['notice'] and any(f['status']=='confirmed' for f in result['findings'])

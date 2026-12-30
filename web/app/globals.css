@@ -278,3 +278,17 @@ dialog p{overflow-wrap:anywhere}
  .editTools button{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.threadInput{margin-top:17px}
+.threadInput strong,.trail strong{font-size:13px;font-weight:600}
+.work .original .threadInput textarea{min-height:90px;margin-top:5px}
+.threadList{display:grid;margin-top:18px;max-height:207px;overflow:auto;gap:3px}
+.threadList button{display:flex;min-width:0;text-align:left;justify-content:flex-start;padding:10px;gap:10px;font-size:13px;border-radius:7px}
+.threadList button[aria-pressed=true],.trail button[aria-pressed=true]{background:var(--raised);color:var(--text)}
+.threadList span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.threadList b,.messageTag{font:500 11px ui-monospace,monospace;color:var(--dim)}
+.messageTag{background:var(--bg);padding:3px 5px;border:1px solid var(--edge);border-radius:4px;margin-right:7px}
+.trail{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:19px}
+.trail strong{width:100%}
+.trail button{font-size:13px;border:1px solid var(--edge);padding:7px 11px;overflow-wrap:anywhere;white-space:normal}
+.locate small .evolution{display:block;font:500 11px/1.5 'Inter Variable',sans-serif;text-transform:capitalize;color:var(--mint);padding:0;background:none}
+.unclear .locate small .evolution{color:var(--gold)}

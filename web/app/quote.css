@@ -1,0 +1,27 @@
+.quoteDialog{width:min(1010px,96vw);padding:25px 29px 29px;border-radius:17px;max-height:93dvh}
+.quoteDialog.savedQuote{width:min(500px,94vw)}
+.quoteDialog>.toolbar{display:flex;justify-content:space-between;margin-bottom:17px}
+.changes .quoteDialog h2{font:normal 34px/1.1 Georgia;letter-spacing:-.04em}
+.quoteGrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.quoteGrid>div{min-width:0}
+.changes .quoteGrid p,.changes .quoteBody p{margin:5px 0;font-size:13px;line-height:1.5;color:var(--dim)}
+.quoteWarn{margin:12px 0;padding:10px 14px;font-weight:550;background:#fff0d6;color:#754319;border-radius:8px}
+.quoteFields label{display:block;min-width:0;font:550 13px/1.45 'Inter Variable',sans-serif;letter-spacing:0;text-transform:none;color:var(--text);margin-top:11px}
+.changes .quoteFields :is(input,textarea,select){display:block;appearance:auto;width:100%;max-width:none;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:9px 11px;height:40px;margin:5px 0 0;font:400 14px/1.5 'Inter Variable',sans-serif}
+.changes .quoteFields textarea{height:78px;min-height:70px;resize:vertical}
+.quoteInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
+.quotePaper,.quoteEmpty{border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--bg);overflow-wrap:anywhere}
+.quoteEmpty{padding:25px}
+.quoteHero{padding:23px 25px;background:#193e34;color:#fffaf3}
+.changes .quoteHero small{font:600 11px monospace;letter-spacing:1.2px;color:#ffc288}
+.changes .quoteHero h3{font:normal 29px/1.2 Georgia;color:#fffaf3;margin:6px 0 22px;display:block}
+.quoteHero span{display:block;color:#d7e8df;font-size:13px}
+.quoteHero strong{display:block;font:normal 36px/1.2 Georgia;letter-spacing:-.03em;color:#ffce98;margin:2px 0 6px}
+.quoteBody{padding:5px 24px 18px;line-height:1.55;color:var(--text);font-size:14px}
+.quoteBody b{display:block;font-weight:610;margin:16px 0 3px}
+.quoteBody>div{white-space:pre-wrap}
+.quoteConsent{border-top:1px solid var(--edge);margin:15px 0;padding-top:13px;font-size:13px;color:var(--dim)}
+.quoteButtons{display:flex;flex-wrap:wrap;gap:8px}
+.quoteDialog .saveQuote{width:100%;margin-top:16px}
+@media(max-width:740px){.quoteGrid{grid-template-columns:minmax(0,1fr);gap:12px}.quoteDialog{padding:19px 15px}.quoteHero,.quoteBody{padding:16px}.changes .quoteDialog h2{font-size:28px}.quoteHero strong{font-size:30px}.quoteInputs{gap:0 8px}}
+

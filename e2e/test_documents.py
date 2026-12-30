@@ -1,0 +1,78 @@
+import os
+from io import BytesIO
+from zipfile import ZipFile,ZIP_DEFLATED
+from playwright.sync_api import sync_playwright,expect
+from reportlab.pdfgen.canvas import Canvas
+
+def test_document_import():
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel=os.getenv('BROWSER_CHANNEL','msedge'))
+        page=browser.new_page(viewport={'width':1440,'height':940})
+        page.set_default_timeout(12000)
+        calls=[]
+        page.on('request',lambda req:calls.append(req.url) if req.method=='POST' else None)
+        page.on('pageerror',lambda error:print(str(error)))
+        page.on('console',lambda msg:print(msg.text[:200]) if msg.type in ('warning','error') else None)
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3041'))
+        def click(name):
+            page.get_by_role('button',name=name,exact=True).first.click()
+        def upload(name,data):
+            page.locator('dialog[open] input[type=file]').first.set_input_files({'name':name,'mimeType':'application/octet-stream','buffer':data})
+        click('Start a brief')
+        page.get_by_placeholder('e.g. Maple Bakery').fill('Orchard Studio')
+        message=page.get_by_role('textbox',name='Client message',exact=True)
+        message.fill('Original notes')
+        click('Import document')
+        upload('notes.txt','Brief for the café'.encode())
+        preview=page.get_by_label('Extracted text')
+        expect(preview).to_have_value('Brief for the café')
+        click('Close import')
+        expect(message).to_have_value('Original notes')
+        click('Import document')
+        upload('oversize.txt',b'a'*12001)
+        expect(page.get_by_role('button',name='Use text')).to_be_disabled()
+        upload('corrupt.docx',b'bad')
+        expect(page.locator('.docImport [role=alert]')).to_contain_text('Could not read')
+        blank=BytesIO()
+        empty=Canvas(blank)
+        empty.showPage()
+        empty.save()
+        upload('scan.pdf',blank.getvalue())
+        expect(page.locator('.docImport [role=alert]')).to_contain_text('No readable text',timeout=45000)
+        pdf=BytesIO()
+        c=Canvas(pdf)
+        c.drawString(60,760,'Build a one-page website with a contact form.')
+        c.drawString(60,738,'No live chat. We will supply the photos and copy.')
+        c.showPage()
+        c.drawString(60,760,'Budget INR 45,000. Launch by 2027-03-12.')
+        c.save()
+        upload('Orchard Studio - Project Brief.pdf',pdf.getvalue())
+        expect(page.locator('.docImport [role=alert]')).to_have_count(0)
+        expect(preview).to_have_value('Build a one-page website with a contact form.\nNo live chat. We will supply the photos and copy.\n\nBudget INR 45,000. Launch by 2027-03-12.')
+        click('Replace message')
+        page.screenshot(path='import-preview.png')
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.locator('dialog.docPreview, .docImport dialog').first.evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        page.screenshot(path='import-mobile.png')
+        page.set_viewport_size({'width':1440,'height':940})
+        click('Use text')
+        expect(message).not_to_have_value('Original notes')
+        assert not calls,calls
+        click('Review request')
+        expect(page.locator('.excluded')).to_contain_text('live chat')
+        expect(page.locator('.confirmed')).to_contain_text('contact form')
+        page.screenshot(path='import-results.png',full_page=True)
+        click('Edit message')
+        click('Import document')
+        doc=BytesIO()
+        with ZipFile(doc,'w',ZIP_DEFLATED) as z:
+            z.writestr('word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>Add </w:t></w:r><w:r><w:t>analytics.</w:t></w:r></w:p><w:p><w:r><w:t>Skip payments.</w:t></w:r></w:p></w:body></w:document>')
+        upload('edits.docx',doc.getvalue())
+        expect(preview).to_have_value('Add analytics.\nSkip payments.')
+        preview.fill('Add a map.')
+        click('Use text')
+        assert message.input_value().endswith('2027-03-12.\nAdd a map.')
+        click('Review request')
+        expect(page.locator('.confirmed')).to_contain_text('map')
+        browser.close()
+

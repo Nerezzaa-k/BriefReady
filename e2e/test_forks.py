@@ -8,7 +8,7 @@ def test_forks():
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.set_default_timeout(12000)
-        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019'))
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019')+'/#workspace')
         def click(s):
             page.get_by_role('button',name=s,exact=True).click()
         expect(page.get_by_role('button',name='New project')).to_be_enabled()

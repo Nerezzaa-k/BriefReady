@@ -1,0 +1,29 @@
+.docImport .docLink{padding:7px 0;color:var(--accent);font-weight:600}
+.docImport .docLink:hover{text-decoration:underline;background:transparent}
+.docImport dialog,.welcome .docImport dialog{background:var(--panel);width:min(580px,94vw);border:1px solid var(--edge);padding:clamp(18px,4vw,30px);border-radius:18px}
+.docImport .docTop,.docCount,.docMode,.docPrivacy{display:flex;gap:10px;align-items:center}
+.docImport .docTop{justify-content:space-between;font:600 11px monospace;letter-spacing:.1em;color:var(--accent)}
+.docImport dialog h2,.welcome .docImport dialog h2{font:normal 34px Georgia;letter-spacing:-.035em;margin:6px 0 18px}
+.docImport input[type=file],.welcome .docImport dialog input[type=file]{display:none}
+.docImport .fileZone{width:100%;padding:20px;display:flex;gap:14px;text-align:left;border:1px dashed var(--accent);border-radius:12px;background:var(--raised);justify-content:flex-start;font-size:15px;color:var(--text)}
+.docImport .fileZone span{overflow-wrap:anywhere;min-width:0}
+.docImport .fileZone svg{height:26px;width:26px;color:var(--accent)}
+.docImport .fileZone em{display:block;font:normal 13px/1.7 'Inter Variable',sans-serif;color:var(--dim,var(--muted))}
+.docImport .fileZone[data-drag=true]{outline:2px solid var(--accent)}
+.docImport dialog label{display:block;margin:18px 0 7px;font:600 14px 'Inter Variable',sans-serif;text-transform:none;letter-spacing:normal;color:var(--text)}
+.docImport dialog textarea,.welcome .docImport dialog textarea{display:block;width:100%;padding:14px;margin-top:7px;min-height:172px;height:23vh;border:1px solid var(--edge);border-radius:10px;resize:vertical;font:400 15px/1.6 'Inter Variable',sans-serif;background:var(--bg);color:var(--text)}
+.docCount,.docPrivacy{font-size:12px;align-items:flex-start;color:var(--dim,var(--muted));justify-content:space-between}
+.docCount strong{white-space:nowrap}
+.docPrivacy{justify-content:flex-start;margin-top:20px}
+.docMode{margin-top:16px;gap:5px;flex-wrap:wrap}
+.docMode button{border:1px solid var(--edge)}
+.docMode button[aria-pressed=true]{background:var(--raised);border-color:var(--accent)}
+.docImport .docUse,.docImport .docUse:hover:not(:disabled){width:100%;background:#205543;color:white;margin-top:17px;padding:12px;border-radius:9px}
+.docImport [role=alert]{margin-top:12px;color:var(--gold,#ad4423)}
+
+
+.docImport .ocrBox{margin:14px 0;padding:12px;border:1px solid var(--edge);border-radius:12px;overflow-wrap:anywhere;font-size:13px}
+.docImport .ocrBox strong{font-weight:600;color:var(--accent)}
+.docImport .ocrBox summary{cursor:pointer;margin-top:5px}
+.docImport .ocrBox img{display:block;max-height:190px;object-fit:contain;width:100%;margin-top:8px;background:white;border-radius:7px}
+.docImport .ocrHint{font-size:13px;margin:14px 0}

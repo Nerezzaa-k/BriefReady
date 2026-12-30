@@ -8,7 +8,7 @@ def test_brief(tmp_path):
         page.set_default_timeout(12000)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019'))
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019')+'/#workspace')
         btn=lambda s:page.get_by_role('button',name=s,exact=True)
         click=lambda s:btn(s).click()
         expect(btn('New project')).to_be_enabled()

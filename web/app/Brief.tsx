@@ -3,6 +3,7 @@ import {useRef,useState} from 'react'
 import {Copy,Download,Check,Plus,Pencil,X,ListChecks} from 'lucide-react'
 import {draftOf,markdown,origin,sourceFor,Props,Brief as Version,Task} from './workflow'
 import {schema} from './project'
+import {PdfButton} from './Sharing'
 
 const headings={tasks:'Deliverables',responsibilities:'Client responsibilities',details:'Confirmed details',outOfScope:'Out of scope'}
 type Field=keyof typeof headings
@@ -66,6 +67,7 @@ export default function Brief({p,update,next}:Props){
  <option value={0}>Working draft</option>{p.versions.map(v=><option key={v.number} value={v.number}>Version {v.number}</option>)}</select>
  <button className="secondary" onClick={async()=>{try{await navigator.clipboard.writeText(output);notify('Brief copied.')}catch{notify('Copy unavailable. Download the Markdown file instead.')}}}><Copy/>Copy brief</button>
  <button className="secondary" onClick={download}><Download/>Markdown</button>
+ <PdfButton name={p.name} b={b} approved={!!saved}/>
  {saved?<button className="primary" onClick={()=>{setSnapshot(0);notify('')}}>Edit draft</button>:<button className="primary" disabled={blocked||!!latest&&!p.draft} onClick={save}><Check/>Approve version {b.number}</button>}
  </section>
  {!saved&&blocked&&<section className="mt-4 changeNotes"><h2>Changes need review</h2>

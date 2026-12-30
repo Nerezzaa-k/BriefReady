@@ -1,0 +1,75 @@
+import os
+from io import BytesIO
+from playwright.sync_api import sync_playwright,expect
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.lib.utils import ImageReader
+
+def test_scan_review():
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel=os.getenv('BROWSER_CHANNEL','msedge'))
+        ctx=browser.new_context(viewport={'width':1440,'height':1000})
+        sample=ctx.new_page()
+        sample.set_content('<div style="padding:30px;font:34px/1.5 Arial;width:800px;background:#e6f6ed;color:#16392f;border-radius:15px">Build a website with a contact form.<br>No live chat. We will supply photos.<br>Budget INR 45,000.</div>')
+        shot=sample.locator('div').screenshot()
+        jpg=sample.locator('div').screenshot(type='jpeg')
+        sample.close()
+        base=os.getenv('WEB_URL','http://127.0.0.1:3043')
+        page=ctx.new_page()
+        page.set_default_timeout(25000)
+        requests=[]
+        ctx.on('request',lambda req:requests.append((req.url,req.method)))
+        page.on('pageerror',lambda error:print(str(error)))
+        page.on('console',lambda msg:print(msg.text[:200]) if msg.type=='error' else None)
+        page.goto(base)
+        def click(label):
+            page.get_by_role('button',name=label,exact=True).first.click()
+        def upload(name,data,mime):
+            page.locator('dialog[open] input[type=file]').first.set_input_files({'name':name,'mimeType':mime,'buffer':data})
+        click('Start a brief')
+        page.get_by_placeholder('e.g. Maple Bakery').fill('Juniper Studio')
+        click('Import document')
+        upload('Client message.png',shot,'image/png')
+        preview=page.get_by_label('Extracted text')
+        expect(preview).to_be_visible(timeout=60000)
+        print('Screenshot',preview.input_value())
+        assert 'contact form' in preview.input_value() and '45,000' in preview.input_value()
+        expect(page.locator('.ocrBox')).to_contain_text('English OCR')
+        page.screenshot(path='scan-preview.png')
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.locator('.docImport dialog').first.evaluate('d=>d.scrollWidth<=d.clientWidth+1')
+        page.screenshot(path='scan-mobile.png')
+        page.set_viewport_size({'width':1440,'height':1000})
+        upload('Client message.jpg',jpg,'image/jpeg')
+        expect(preview).to_be_visible(timeout=45000)
+        assert 'website' in preview.input_value()
+        pdf=BytesIO()
+        c=Canvas(pdf,pagesize=(600,300))
+        c.drawString(30,240,'Project notes from Juniper Studio.')
+        c.showPage()
+        c.drawImage(ImageReader(BytesIO(shot)),20,80,width=560,height=140)
+        c.showPage()
+        c.drawString(30,240,'Launch by 2027-03-12.')
+        c.save()
+        upload('Scanned brief.pdf',pdf.getvalue(),'application/pdf')
+        expect(page.locator('.ocrBox')).to_contain_text('PDF pages 2',timeout=45000)
+        text=preview.input_value()
+        print('Mixed PDF',text)
+        assert text.index('Project notes')<text.index('contact form')<text.index('Launch by')
+        assert text.count('contact form')==1
+        page.screenshot(path='scan-pdf.png')
+        preview.fill(text.replace('45,000','42,000'))
+        click('Use text')
+        assert not [(u,m) for u,m in requests if m=='POST' or (u.startswith('http') and not u.startswith(base+'/'))]
+        assert any('/ocr/eng.traineddata.gz' in u for u,_ in requests)
+        click('Review request')
+        expect(page.locator('.confirmed')).to_contain_text('42,000',timeout=30000)
+        expect(page.locator('.excluded')).to_contain_text('live chat')
+        click('Edit message')
+        click('Import document')
+        upload('again.png',shot,'image/png')
+        click('Cancel reading')
+        expect(preview).to_have_count(0)
+        click('Close import')
+        assert '42,000' in page.get_by_role('textbox',name='Client message',exact=True).input_value()
+        browser.close()
+

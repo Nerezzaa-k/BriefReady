@@ -3,8 +3,10 @@ import {useEffect,useState,useRef} from 'react'
 import {ArrowRight,Check,Copy,MessagesSquare,Reply} from 'lucide-react'
 import {approve,draftOf,post,Props,Proposal,Question} from './workflow'
 import {schema} from './project'
+import {language} from './language'
+import {Share} from './Sharing'
 
-export default function Questions({p,update,next,initial}:Props&{initial:string}){
+export default function Questions({p,update,next,initial,temporary}:Props&{initial:string,temporary:boolean}){
  const [retry,again]=useState(0)
  const [selected,select]=useState(initial)
  const [proposal,setProposal]=useState<Proposal|null>(null)
@@ -16,11 +18,11 @@ export default function Questions({p,update,next,initial}:Props&{initial:string}
  const open=p.questions.filter(q=>!q.answer)
  const done=p.questions.filter(q=>q.answer)
  const current=open.find(q=>q.id===selected)??open[0]
- const loading=!p.questions.length&&p.findings.some(f=>f.status!=='confirmed')
+ const loading=!p.questions.length&&p.findings.some(f=>!['confirmed','excluded'].includes(f.status))
  useEffect(()=>{
   active.current=true
   const abort=new AbortController()
-  if(loading)post('questions',{findings:p.findings},abort.signal).then(questions=>{
+  if(loading)post('questions',{findings:p.findings,language:language(p.sources.filter(s=>s.kind==='message').map(s=>s.text).join(' '))},abort.signal).then(questions=>{
    if(!abort.signal.aborted)update(schema.parse({...p,questions}))
   }).catch(()=>{if(!abort.signal.aborted)warn('Could not generate questions. Check the local API and retry.')})
   return ()=>{active.current=false;abort.abort()}
@@ -51,6 +53,10 @@ export default function Questions({p,update,next,initial}:Props&{initial:string}
  if(loading)return <section>{error?<><p role="alert">{error}</p><button onClick={()=>{warn('');again(retry+1)}}>Retry</button></>:<p role="status">Preparing your questions…</p>}</section>
  return <div className="review work">
  <section><h2><MessagesSquare/>Questions <small>{open.length} open</small></h2>
+ {!temporary&&<Share p={p} disabled={busy} load={(id,value)=>{
+   const q=open.find(row=>row.id===id)
+   if(q){choose(id);edit(q,{draft:value});replyBox.current?.scrollIntoView({block:'nearest'})}
+ }}/>}
  {open.length>0?<><p>Edit the wording before copying {open.length>5?'the first five questions.':'your message.'}</p>
  <button className="secondary mt-4" onClick={copy}><Copy/>Copy questions</button>
  {open.map((q,i)=><div className="row" key={q.id}>

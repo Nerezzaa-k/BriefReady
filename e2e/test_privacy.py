@@ -11,7 +11,7 @@ def test_private_workflow():
         page.on('request',lambda r:calls.append(r.url))
         page.set_default_timeout(12000)
         url=os.getenv('WEB_URL','http://127.0.0.1:3019')
-        page.goto(url)
+        page.goto(url+'/#workspace')
         def button(s):return page.get_by_role('button',name=s,exact=True)
         def key(s):button(s).press('Enter')
         expect(button('New project')).to_be_enabled()

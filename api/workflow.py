@@ -1,4 +1,5 @@
 import re
+import hindi
 from typing import Literal
 from fastapi import APIRouter, HTTPException
 from pydantic import Field
@@ -8,12 +9,21 @@ router = APIRouter()
 
 class QuestionInput(Model):
     findings: list[Finding]
+    language: Literal['English','Hindi','Hinglish']='English'
 
 def prompt(f):
     quote = f.evidence.quote if f.evidence else ''
     word = quote.lower()
     if f.status == 'missing':
         return f.label if f.label.endswith('?') else f'Could you clarify {f.label}?'
+    if f.label.startswith('Conflict'):
+        if f.history and f.type in ('constraint','date'):
+            return f'We have both “{f.history[-1].quote}” and “{quote}”. Which applies to this release?'
+        return f'We have conflicting instructions about “{quote}”. Should this be included in this release?'
+    if f.label.startswith('Later'):
+        return f'When should we revisit “{quote}” after this release?'
+    if f.label.startswith('Budget'):
+        return 'What budget range should we use for this release?'
     if 'check wording' in f.label.lower():
         return f'Should “{quote}” be included or left out?'
     if f.type == 'date':
@@ -34,7 +44,7 @@ def prompt(f):
 def questions(payload: QuestionInput):
     ranked = []
     for f in payload.findings:
-        if f.status == 'confirmed':
+        if f.status in ('confirmed','excluded'):
             continue
         impact = 'medium'
         if f.type in ('deliverable','feature','date') or 'budget' in f.label.lower():
@@ -42,7 +52,7 @@ def questions(payload: QuestionInput):
         elif 'style' in f.label.lower():
             impact = 'low'
         ranked.append(Question(id='q-'+f.id,findingId=f.id,priceImpact=impact,
-                               text=prompt(f),answer=''))
+                               text=prompt(f) if payload.language=='English' else hindi.question(f,payload.language),answer=''))
     return sorted(ranked,key=lambda q:(['high','medium','low'].index(q.priceImpact),
                                       not bool(re.search('reserve|checkout|sign in',q.text))))
 
@@ -66,6 +76,8 @@ def propose(payload: ReplyInput):
     text=payload.reply.strip()
     if not text or not q or q.answer or q.findingId!=f.id:
         raise HTTPException(422,'Choose an open question and paste its reply.')
+    if hindi.negative.search(text) or hindi.maybe.search(text) or re.fullmatch(r'haan?|ji|हाँ|हां|जी|theek hai|ठीक है|kal|कल|जल्दी|jaldi',text,re.I):
+        return Proposal(action='clarify',text=text)
     topic=f.evidence.quote if f.evidence else f.label
     if (re.fullmatch(r'(?:option\s*)?(?:a|b|c|1|2|3|first|second|third|something else|either|both)[.! ]*',text,re.I)
             or text.casefold()==q.text.strip().casefold()):

@@ -1,0 +1,37 @@
+import os
+from playwright.sync_api import sync_playwright, expect
+
+def test_conversation():
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel=os.getenv('BROWSER_CHANNEL','msedge'))
+        page=browser.new_page(viewport={'width':1400,'height':990})
+        page.set_default_timeout(12000)
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019')+'/#workspace')
+        def click(name):
+            page.get_by_role('button',name=name,exact=True).click()
+        click('New project')
+        page.fill('#name','Studio North')
+        click('Create project')
+        page.fill('textarea','Build a portfolio website with live chat. Budget ₹40,000.')
+        click('Add message')
+        page.get_by_label('Message 2',exact=True).fill('Actually remove live chat. Add a contact form. Budget ₹55,000.')
+        click('Add message')
+        page.get_by_label('Message 3',exact=True).fill('Analytics after launch. We have photos ready.')
+        click('Review conversation')
+        expect(page.locator('mark')).to_have_text('Budget ₹55,000')
+        click('M1 · Budget ₹40,000')
+        expect(page.locator('mark')).to_have_text('Budget ₹40,000')
+        page.evaluate('scrollTo(0,0)')
+        page.screenshot(path='conversation-review.png',full_page=True)
+        page.reload()
+        expect(page.locator('.excluded')).to_contain_text('live chat')
+        page.locator('.locate').filter(has_text='contact form').click()
+        expect(page.locator('mark')).to_have_text('contact form')
+        page.set_viewport_size({'width':390,'height':850})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        click('Client questions')
+        expect(page.get_by_label('Question 1',exact=True)).to_be_visible()
+        click('Open brief')
+        expect(page.locator('.task strong')).to_have_text(['portfolio website','contact form'])
+        expect(page.locator('.task').filter(has_text='contact form')).to_contain_text('Client message 2')
+        browser.close()

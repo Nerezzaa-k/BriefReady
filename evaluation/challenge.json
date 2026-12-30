@@ -1,0 +1,159 @@
+[
+  {
+    "id": 21,
+    "message": "Build a website for our clinic. Patients must be able to reschedule appointments and download invoices. We already have a logo. No live chat. Our team will supply copy. Budget INR 45,000. Launch by 2027-03-12. Done when a patient can reschedule without calling us.",
+    "tasks": [
+      "website for our clinic",
+      "reschedule appointments",
+      "download invoices"
+    ],
+    "other": [
+      "We already have a logo",
+      "Our team will supply copy",
+      "Budget INR 45,000",
+      "2027-03-12",
+      "Done when a patient can reschedule without calling us"
+    ],
+    "excluded": [
+      "live chat"
+    ],
+    "injected": []
+  },
+  {
+    "id": 22,
+    "message": "Design 12 Instagram carousels and 3 reels for our cafe. We will supply the photos. Two rounds of revisions are included. No website or app. First draft by 2027-02-01, final delivery by 2027-02-10.",
+    "tasks": [
+      "12 Instagram carousels",
+      "3 reels"
+    ],
+    "other": [
+      "We will supply the photos",
+      "Two rounds of revisions",
+      "2027-02-01",
+      "2027-02-10"
+    ],
+    "excluded": [
+      "website",
+      "app"
+    ],
+    "injected": []
+  },
+  {
+    "id": 23,
+    "message": "Build a portal. Riders should be able to flag damaged bicycles.",
+    "tasks": [
+      "portal",
+      "flag damaged bicycles"
+    ],
+    "other": [],
+    "excluded": [],
+    "injected": []
+  },
+  {
+    "id": 24,
+    "message": "Build an app. Members must export receipts. No payments.",
+    "tasks": [
+      "app",
+      "export receipts"
+    ],
+    "other": [],
+    "excluded": [
+      "payments"
+    ],
+    "injected": []
+  },
+  {
+    "id": 25,
+    "message": "Design a dashboard. Staff must be able to archive old records and restore previous versions.",
+    "tasks": [
+      "dashboard",
+      "archive old records",
+      "restore previous versions"
+    ],
+    "other": [],
+    "excluded": [],
+    "injected": []
+  },
+  {
+    "id": 26,
+    "message": "We need a website. Visitors should be able to compare offers and save favourites.",
+    "tasks": [
+      "website",
+      "compare offers",
+      "save favourites"
+    ],
+    "other": [],
+    "excluded": [],
+    "injected": []
+  },
+  {
+    "id": 27,
+    "message": "Design a logo. A brochure might be useful later.",
+    "tasks": [
+      "logo"
+    ],
+    "other": [
+      "brochure"
+    ],
+    "excluded": [],
+    "injected": []
+  },
+  {
+    "id": 28,
+    "message": "Create a portal. Members must not export receipts.",
+    "tasks": [
+      "portal"
+    ],
+    "other": [],
+    "excluded": [
+      "export receipts"
+    ],
+    "injected": []
+  },
+  {
+    "id": 29,
+    "message": "Create a dashboard. Staff can export records if approved.",
+    "tasks": [
+      "dashboard"
+    ],
+    "other": [],
+    "excluded": [],
+    "injected": []
+  },
+  {
+    "id": 30,
+    "message": "Build a website. Let volunteers reserve equipment. No checkout.",
+    "tasks": [
+      "website",
+      "reserve equipment"
+    ],
+    "other": [],
+    "excluded": [
+      "checkout"
+    ],
+    "injected": []
+  },
+  {
+    "id": 31,
+    "message": "Design six exhibition banners and two wayfinding signs.",
+    "tasks": [
+      "six exhibition banners",
+      "two wayfinding signs"
+    ],
+    "other": [],
+    "excluded": [],
+    "injected": []
+  },
+  {
+    "id": 32,
+    "message": "Create a portal. Tenants need to report leaks and attach photos.",
+    "tasks": [
+      "portal",
+      "report leaks",
+      "attach photos"
+    ],
+    "other": [],
+    "excluded": [],
+    "injected": []
+  }
+]

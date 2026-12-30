@@ -1,0 +1,13 @@
+.analysisReceipt {margin:12px 0 16px;font-size:12px;line-height:1.55;color:#425080}
+.analysisReceipt summary {cursor:pointer;font-weight:600}
+.analysisReceipt span {font-weight:450;color:#63697c}
+.analysisReceipt p {margin:8px 0;padding:12px 14px;border-radius:10px;background:#f5f6fc;color:#474f65}
+.analysisReceipt {color:var(--mint)}
+.analysisReceipt span {color:inherit}
+@media(max-width:560px){
+ .results .locate {flex-direction:column;align-items:flex-start;gap:3px}
+ .results .locate small {max-width:100%;text-align:left;overflow-wrap:break-word}
+}
+
+.languageNote{margin:14px 0 0;padding:11px 14px;background:var(--raised);border-radius:9px;line-height:1.55;color:var(--dim);font-size:13px}
+.languageNote strong{display:block;margin-bottom:3px;color:var(--mint)}

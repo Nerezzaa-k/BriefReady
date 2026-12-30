@@ -8,7 +8,7 @@ def test_review():
         page.set_default_timeout(10000)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019'))
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3019')+'/#workspace')
         button=lambda s:page.get_by_role('button',name=s,exact=True)
         button('New project').click()
         page.fill('#name','Orbit Studio')
@@ -17,7 +17,7 @@ def test_review():
         page.fill('textarea',text)
         button('Review request').click()
         expect(page.locator('.confirmed')).to_contain_text('portfolio website')
-        expect(page.locator('.unclear')).to_contain_text('analytics')
+        expect(page.locator('.excluded')).to_contain_text('analytics')
         def choose(q):
             page.locator('.locate').filter(has_text=q).first.click()
             expect(page.locator('mark')).to_have_text(q)

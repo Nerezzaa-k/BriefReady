@@ -1,0 +1,43 @@
+import os
+from playwright.sync_api import sync_playwright, expect
+
+def test_semantic_review():
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel=os.getenv('BROWSER_CHANNEL','msedge'))
+        page=browser.new_page(viewport={'width':1440,'height':990})
+        page.set_default_timeout(20000)
+        page.goto(os.getenv('WEB_URL','http://127.0.0.1:3032')+'/#workspace')
+        def click(name):
+            page.get_by_role('button',name=name,exact=True).click()
+        click('New project')
+        page.fill('#name','Northside Clinic')
+        click('Create project')
+        page.fill('textarea','Build a website for our clinic. Patients must be able to reschedule appointments and download invoices. We already have a logo. No live chat. Our team will supply copy. Budget INR 45,000. Launch by 2027-03-12. Done when a patient can reschedule without calling us.')
+        click('Review request')
+        expect(page.locator('.analysisReceipt summary')).to_contain_text('Semantic review')
+        page.locator('.locate').filter(has_text='download invoices').click()
+        expect(page.locator('mark')).to_have_text('download invoices')
+        page.evaluate('scrollTo(0,0)')
+        page.screenshot(path='semantic-review.png',full_page=True)
+        page.set_viewport_size({'width':390,'height':844})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.screenshot(path='semantic-mobile.png',full_page=True)
+        page.set_viewport_size({'width':1440,'height':990})
+        click('Client questions')
+        click('Open brief')
+        expect(page.locator('.task strong')).to_have_text(['website for our clinic','reschedule appointments','download invoices'])
+        page.get_by_role('link',name='BriefReady home').click()
+        page.get_by_role('button',name='Start a brief',exact=True).first.click()
+        page.get_by_placeholder('e.g. Maple Bakery').fill('Cafe')
+        page.locator('textarea').fill('Design 12 Instagram carousels and 3 reels for our cafe. We will supply the photos. Two rounds of revisions are included. No website or app. First draft by 2027-02-01, final delivery by 2027-02-10.')
+        click('Review request')
+        expect(page.locator('.analysisReceipt summary')).to_contain_text('Semantic review')
+        expect(page.locator('.confirmed')).to_contain_text('First draft')
+        expect(page.locator('.confirmed')).to_contain_text('Final delivery')
+        page.evaluate('scrollTo(0,0)')
+        page.screenshot(path='semantic-cafe.png',full_page=True)
+        click('Client questions')
+        click('Open brief')
+        expect(page.locator('.task strong')).to_have_text(['12 Instagram carousels','3 reels'])
+        browser.close()
+
