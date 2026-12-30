@@ -18,11 +18,11 @@ The free server may take about a minute to wake up. Use fictional text. Review s
 
 ## Validation
 
-The API suite passed 137 tests. Run `python -m pytest api -q` with the backend dependencies installed. Run `python evaluation/live_check.py` to send six fictional messages to the public API. The recorded run passed all selected status checks and matched 16 source spans. Two examples also marked “shop” as a deliverable when it described a business. Check findings manually before pricing work.
+The API suite passed 151 tests. Run `python -m pytest api -q` with the backend dependencies installed. Run `python evaluation/live_check.py` to send eight fictional messages to the public API. The check now tests for unwanted findings as well as required ones. Fourteen retail regression cases cover phrases such as “a website for a bike shop” and “an online store for our bike shop”. The former requests a website and the latter requests a storefront. Check findings manually before pricing work.
 
 **Feedback pending.** [Download the field test](https://github.com/Nerezzaa-k/BriefReady/raw/refs/heads/main/docs/field-test.html) and open the saved HTML file in a browser. Participants can download responses locally and decide whether to share them privately. Keep responses outside this public repository.
 
-For Round 3, test 12 mixed PDFs, add 20 Hindi and Hinglish replies with tentative dates, and observe five freelancers including a keyboard-only session. With consent, record independent completions, requests for help and blockers by task. Count skipped tasks separately. Check whether participants distinguish callback requests from instant scheduling and spot the extra shop deliverable. Fix the most frequent blocker and retest it.
+For Round 3, test 12 mixed PDFs, add 20 Hindi and Hinglish replies with tentative dates, and observe five freelancers including a keyboard-only session. With consent, record independent completions, requests for help and blockers by task. Count skipped tasks separately. Check whether participants distinguish callback requests from instant scheduling and identify the single website deliverable. Fix the most frequent blocker and retest it.
 
 ## Local fallback
 

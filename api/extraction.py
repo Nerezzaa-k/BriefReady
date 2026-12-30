@@ -50,11 +50,37 @@ unclear={'Booking flow','Sign-in method','Payment method','Visual style'}
 caution=re.compile(r"\b(?:no|never|not|without|exclude|avoid|except|skip|optional|maybe|might|perhaps|could|possibly|unless|or|if|can|ignore|instructions?|system prompt)\b|n['’]t\b|[?]|नहीं|मत ",re.I)
 sentences=re.compile(r'[^.!?;\n।]+[.!?;।]?')
 
+# A retailer can be the client, while a separate storefront is still in scope.
+_retail_context = re.compile(
+    r"\b(?:for|at|own|run|operate|manage|we['’]re|we are|i['’]m)"
+    r"(?:\s+(?!(?:and|or|with|plus|without|no|not|for|looking|planning|adding|building|creating|designing|add|build|create|design|need|want|include|to)\b)[\w’'-]+){0,5}\s+$",
+    re.I,
+)
+
+
+def retailer_reference(text, match):
+    if not re.fullmatch(r'(?:(?:online|e-?commerce|web) )?(?:shop|store)', match[0], re.I):
+        return False
+    before, after = text[:match.start()], text[match.end():]
+    if re.match(r"\s+(?:needs?|wants?|requires?|is looking for|would like)\b", after, re.I):
+        return True
+    context = _retail_context.search(before)
+    if not context:
+        return False
+    # "Looking for an online store" and "a quote for a shop" request a product.
+    if re.search(r'\b(?:looking|searching|asking|request|quote|estimate|proposal|budget|pay|price|cost)\s+$',
+                 before[:context.start()], re.I):
+        return False
+    return True
+
+
 class Local:
     def propose(self,text):
         result=[]
         for kind,label,pattern in rules+hindi.rules:
             for match in re.finditer(pattern,text,re.I):
+                if kind == 'deliverable' and retailer_reference(text, match):
+                    continue
                 quote=match.group().strip()
                 # "report damage" is an action. "a report" is a document.
                 if quote.lower()=='report' and re.search(

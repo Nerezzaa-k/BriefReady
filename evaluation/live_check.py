@@ -4,12 +4,14 @@ from urllib.request import Request, urlopen
 
 URL = "https://epidic-briefready.onrender.com/api/extract"
 CASES = [
-    ("Build a one-page site for a ceramics shop. No online payments.", {"online payments": "excluded"}),
+    ("Build a one-page site for a ceramics shop. No online payments.", {"one-page site": "confirmed", "online payments": "excluded", "shop": None}),
     ("We need a website for a climbing gym with booking ASAP.", {"booking": "unclear", "ASAP": "unclear"}),
     ("Create a website for a flute teacher. I'll send the photos.", {"I'll send the photos": "confirmed"}),
     ("Cafe ke liye website chahiye. Online payment nahi chahiye.", {"Online payment": "excluded"}),
     ("वेबसाइट चाहिए और लाइव चैट नहीं चाहिए।", {"लाइव चैट": "excluded"}),
-    ("Build a website for a bike shop. Budget ₹42,000. No login.", {"₹42,000": "confirmed", "login": "excluded"}),
+    ("Build a website for a bike shop. Budget ₹42,000. No login.", {"website": "confirmed", "₹42,000": "confirmed", "login": "excluded", "shop": None}),
+    ("Build an online store for our bike shop.", {"online store": "confirmed", "shop": None}),
+    ("Build a website for a pet store. No online shop.", {"website": "confirmed", "store": None, "online shop": "excluded"}),
 ]
 
 
@@ -34,7 +36,7 @@ def main():
                 errors.append("Unsupported finding")
         for phrase, status in expected.items():
             matches = {s for q, s in quotes if phrase.casefold() in q.casefold()}
-            if matches != {status}:
+            if matches != (set() if status is None else {status}):
                 errors.append(f"{phrase} expected {status}, got {sorted(matches)}")
         total += len(quotes)
         failures += bool(errors)
